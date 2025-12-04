@@ -1,0 +1,494 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+---
+
+<BaseLayout title="About" description="Learn more about Boxuan Ye - robotics, design engineering, and soft technology.">
+  <!-- Page Header -->
+  <section class="about-header">
+    <div class="about-header__content">
+      <span class="page-label">About</span>
+      <h1>Building tools with technical precision and calm clarity</h1>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="about-grid">
+    <div class="about-text">
+      <div class="about-intro">
+        <p class="lead-text">
+          I work across robotics, interaction, and design engineering, building systems where
+          technical tools behave with the calm clarity of editorial objects.
+        </p>
+      </div>
+      
+      <div class="about-body">
+        <p>
+          My practice sits between prototyping, computer vision, and narrative research—turning technical processes into diagrams, interfaces, and small tools that people can actually use. 
+        </p>
+        <p>
+          Lately, I’ve been exploring how soft technology can shape everyday behaviour: mixed-reality teleoperation, open-vocabulary one-shot 6D pose pipelines, interaction systems for young children, and speculative studies around food and ecological futures. I’m interested in how engineering, storytelling, and interface logic can share the same grid—precise, but not cold.
+        </p>
+        <p>
+          I currently study Design Engineering at Imperial College London. Outside of robotics, I play guitar, bass and make small music sketches—sometimes ambient loops, sometimes riffs for friends or our band. I treat music a bit like prototyping: layering, refining, and listening for behaviour. It’s a space where ideas stay loose, and where technical work finds a quieter rhythm.
+        </p>
+      </div>
+      
+      <!-- Contact Section -->
+      <div class="contact-section">
+        <h2>Get in Touch</h2>
+        <div class="contact-links">
+          <a href="mailto:yeboxuan@gmail.com" class="contact-item">
+            <span class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">hello@boxuanye.com</span>
+            </span>
+          </a>
+          
+          <a href="https://github.com/YBX420" target="_blank" rel="noopener" class="contact-item">
+            <span class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">@boxuanye</span>
+            </span>
+          </a>
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="about-portrait">
+      <ImageFrame
+        src="/images/selfie.png"
+        alt="Portrait of Boxuan Ye"
+        grain={true}
+      />
+      <p class="portrait-caption">London, 2025</p>
+    </div>
+  </section>
+
+  <!-- Skills & Expertise -->
+  <section class="skills-section">
+    <h2 class="section-title">Skills & Expertise</h2>
+    
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3>Robotics & Hardware</h3>
+        <ul>
+          <li>ROS / ROS2</li>
+          <li>Arduino / ESP32</li>
+          <li>Sensor Integration</li>
+          <li>Motor Control</li>
+          <li>3D Printing & CNC</li>
+        </ul>
+      </div>
+      
+      <div class="skill-category">
+        <h3>Computer Vision & AI</h3>
+        <ul>
+          <li>OpenCV</li>
+          <li>PyTorch / TensorFlow</li>
+          <li>6D Pose Estimation</li>
+          <li>Object Detection</li>
+          <li>Depth Sensing</li>
+        </ul>
+      </div>
+      
+      <div class="skill-category">
+        <h3>Design & Prototyping</h3>
+        <ul>
+          <li>Figma</li>
+          <li>Blender</li>
+          <li>SolidWorks</li>
+          <li>Adobe Creative Suite</li>
+          <li>User Research</li>
+        </ul>
+      </div>
+      
+      <div class="skill-category">
+        <h3>Development</h3>
+        <ul>
+          <li>Python</li>
+          <li>JavaScript / TypeScript</li>
+          <li>React / Astro</li>
+          <li>C++ (Arduino)</li>
+          <li>Git & CI/CD</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline-section">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="timeline">
+
+      <!-- Midea / Humanoid Teleoperation -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2025 · Jul — Oct</span>
+          <h3>Humanoid Robotics Intern</h3>
+          <p class="timeline-org">Midea Central Research Centre · High-end Heavy-load Robot Lab</p>
+          <p class="timeline-desc">
+            Built a Vision Pro–based mixed-reality teleoperation system and an open-vocabulary 6D pose
+            estimation pipeline. Contributed to dataset generation in Blender and implemented Pi0.5
+            Vision-Language-Action behaviours for tasks such as pouring and fruit picking.
+          </p>
+        </div>
+      </div>
+
+      <!-- KUKA Robotics / Embodied Intelligence -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2024 · Jul — Sep</span>
+          <h3>Embodied Intelligence Intern</h3>
+          <p class="timeline-org">Laboratory of High-end Heavy-load Robots · KUKA Robotics</p>
+          <p class="timeline-desc">
+            Implemented oven-door manipulation and screw-tightening tasks using stereo depth and
+            disparity. Integrated self-developed robots into reinforcement learning environments
+            (RoboCasa, Isaac Gym, MuJoCo) and developed ROS monitoring & expressive feedback interfaces.
+          </p>
+        </div>
+      </div>
+
+      <!-- Melon Band -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2024 — Present</span>
+          <h3>Bassist</h3>
+          <p class="timeline-org">Melon Band · Imperial College London</p>
+          <p class="timeline-desc">
+            Perform each term as the band’s bassist. Designed an internal rehearsal-scheduling algorithm to
+            improve availability and coordination across members.
+          </p>
+        </div>
+      </div>
+
+      <!-- Motorsport -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2023 · Sep — 2024 · Sep</span>
+          <h3>Race Manager</h3>
+          <p class="timeline-org">Motorsports Society · Imperial</p>
+          <p class="timeline-desc">
+            Managed Imperial’s BUKC 24-hour team: pit-stop strategy, ballast adjustments, driver rotation,
+            and real-time optimisation during the endurance race.
+          </p>
+        </div>
+      </div>
+
+      <!-- MEng -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2023 — Present</span>
+          <h3>MEng Design Engineering</h3>
+          <p class="timeline-org">Imperial College London · Dyson School</p>
+          <p class="timeline-desc">
+            Working across robotics, AI perception, and interaction systems. Coursework and self-initiated
+            projects span teleoperation, 6D pose pipelines, and computational design tools.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Page Header */
+  .about-header {
+    margin-bottom: var(--space-8);
+  }
+  
+  .about-header__content {
+    max-width: 800px;
+  }
+  
+  .page-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .about-header h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0;
+  }
+  
+  /* About Grid */
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-8);
+    margin-bottom: var(--space-9);
+  }
+  
+  .about-text {
+    grid-column: span 7;
+  }
+  
+  .about-portrait {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .portrait-caption {
+    font-size: 0.8125rem;
+    color: var(--color-text-tertiary);
+    margin: 0;
+  }
+  
+  /* About Text */
+  .about-intro {
+    margin-bottom: var(--space-6);
+  }
+  
+  .lead-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    margin: 0;
+  }
+  
+  .about-body p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  
+  /* Contact Section */
+  .contact-section {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .contact-section h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .contact-item:hover {
+    background: var(--color-surface-variant);
+    transform: translateX(4px);
+  }
+  
+  .contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--color-background);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+  }
+  
+  .contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .contact-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .contact-value {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  
+  /* Skills Section */
+  .skills-section {
+    margin-bottom: var(--space-9);
+  }
+  
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-6);
+  }
+  
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+  
+  .skill-category {
+    background: var(--color-surface);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+  
+  .skill-category h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+  
+  .skill-category ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .skill-category li {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  
+  .skill-category li:last-child {
+    border-bottom: none;
+  }
+  
+  /* Timeline Section */
+  .timeline-section {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .timeline {
+    position: relative;
+    padding-left: var(--space-7);
+    max-width: 700px;
+  }
+  
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--color-border-light);
+  }
+  
+  .timeline-item {
+    position: relative;
+    padding-bottom: var(--space-7);
+  }
+  
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    left: calc(-1 * var(--space-7) + 3px);
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 2px solid var(--color-background);
+  }
+  
+  .timeline-content h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin-bottom: var(--space-1);
+    color: var(--color-text);
+  }
+  
+  .timeline-date {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-2);
+  }
+  
+  .timeline-org {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2);
+  }
+  
+  .timeline-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-tertiary);
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .about-text,
+    .about-portrait {
+      grid-column: span 12;
+    }
+    
+    .about-portrait {
+      order: -1;
+    }
+    
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

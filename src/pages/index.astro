@@ -1,0 +1,504 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+
+// Get featured projects (first 3)
+const featuredProjects = projects.slice(0, 3);
+---
+
+<BaseLayout title="Boxuan Ye">
+  <!-- HERO SECTION -->
+  <section class="grid-columns" id="info">
+    <div class="page-hero">
+      <div class="page-hero__intro">
+        <p class="breadcrumb">
+          <span class="chip chip-primary">Robotics</span>
+          <span class="chip chip-primary">Computer Vision</span>
+          <span class="chip chip-primary">Design Engineering</span>
+        </p>
+        <h1 class="animate-fade-in-up">
+          <span class="hero-greeting">Hello, I'm</span>
+          <strong>Boxuan Ye</strong>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up stagger-1">
+          You can also call me Stephen if you wish
+        </p>
+        <p class="hero-description animate-fade-in-up stagger-2">
+          I work across robotics, interaction design and computational systems—building tools that
+          combine technical precision with the calm clarity of editorial design. My practice moves
+          between teleoperation, one-shot 6D pose estimation, children's interaction products, and
+          speculative research into future agriculture and soft infrastructures.
+        </p>
+        <div class="hero-actions animate-fade-in-up stagger-3">
+          <a href="#projects" class="btn btn-primary">
+            View Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="/about" class="btn btn-outline">About Me</a>
+        </div>
+      </div>
+
+      <aside class="page-hero__meta animate-fade-in-up stagger-2">
+        <div class="hero-facts">
+          <dl>
+            <div class="fact-item">
+              <dt>Based in</dt>
+              <dd>London, UK</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Background</dt>
+              <dd>Design Engineering</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Focus</dt>
+              <dd>Robotics · CV · Interaction</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Status</dt>
+              <dd class="status-available">
+                <span class="status-dot"></span>
+                Open to opportunities
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <p class="meta-note">
+          Currently studying at <strong>Dyson School of Design Engineering</strong>, Imperial College London. 
+          Focused on how robotics, computer vision, and narrative systems can support everyday behaviour.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WORKING EXPERIENCES -->
+  <section class="grid-columns detail-grid" id="experience">
+    <div class="detail-column">
+      <h2>Working Experiences</h2>
+      <h3>Robotics · AI · Design Engineering</h3>
+      <p>
+          My work sits at the intersection of robotic manipulation, perception, and interaction design. I build systems that understand objects, respond to human motion, and behave with a sense of legibility. Much of my practice blends RGB-D sensing, embedded hardware, fabrication tools, and behaviour-driven interfaces.
+          Projects range from teleoperation pipelines and open-vocabulary 6D pose estimation to children’s interaction devices and soft, quiet tools for everyday environments.
+      </p>
+
+      <ul class="detail-list">
+        <li>
+          <span class="list-icon">🤖</span>
+            Mixed-reality teleoperation for humanoid robots.
+        </li>
+        <li>
+          <span class="list-icon">👁️</span>
+          Open-vocabulary one-shot 6D pose pipelines
+        </li>
+        <li>
+          <span class="list-icon">🎨</span>
+          Teachable interaction devices for 0–6 year-olds
+        </li>
+      </ul>
+    </div>
+
+    <div class="detail-column">
+      <h2>Interfaces</h2>
+      <h3>Soft technology & calm tools</h3>
+
+      <p>
+        I’m interested in how technical systems can feel gentle—how robotics, sensing, and datasets can be shaped as quiet, legible tools rather than noisy complexity. My work often focuses on interaction behaviours: micro-feedback, spatial clarity, and the visual organisation of diagrams and control surfaces.      </p>
+
+      <p>
+        I prototype with a mixture of embedded controllers, RGB-D cameras, motion sensors, and computational pipelines, supported by clean editorial UI layers for debugging, teleoperation, and documentation.
+      </p>
+      
+      <div class="skills-grid">
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">ROS</div>
+        <div class="skill-tag">OpenCV</div>
+        <div class="skill-tag">PyTorch</div>
+        <div class="skill-tag">Blender</div>
+        <div class="skill-tag">Arduino</div>
+        <div class="skill-tag">Figma</div>
+        <div class="skill-tag">React</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="grid-columns" id="projects">
+    <div class="page-title">
+      <h2>Projects</h2>
+      <h3>Selected works & experiments</h3>
+    </div>
+  </section>
+
+  <section class="project-showcase">
+    {featuredProjects.map((project, index) => (
+      <a href={`/work/${project.slug}`} class="project-feature" style={`--delay: ${index * 0.1}s`}>
+        <figure class="project-feature__media">
+          <img 
+            src={project.hero || project.cover} 
+            alt={project.title}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </figure>
+        <div class="project-feature__content">
+          <span class="project-meta">{project.category} · {project.year}</span>
+          <h3>{project.title}</h3>
+          <p>{project.excerpt}</p>
+          <span class="project-link">
+            View Project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+    ))}
+    
+    <div class="view-all-wrapper">
+      <a href="/work" class="btn btn-secondary">
+        View All Projects
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="grid-columns detail-grid" id="education">
+    <div class="detail-column">
+      <h2>Education Background</h2>
+      <h3>Robotics, interaction, soft infrastructures</h3>
+
+      <p>
+        My ongoing work moves between engineering and narrative systems, exploring how tools can be
+        designed with clarity, emotional distance, and precision—similar to the logic of editorial
+        design.
+      </p>
+
+      <div class="education-timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023 - Present</span>
+            <h4>MEng Design Engineering</h4>
+            <p>Imperial College London · Dyson School of Design Engineering</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2020 - 2023</span>
+            <h4>High School</h4>
+            <p>Focus on Mathematics, Physics & Computing</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-column">
+      <h2>Research Interests</h2>
+      <h3>A living archive</h3>
+
+      <p>
+        I maintain a small archive of experiments, diagrams, code notes, dataset runs, and
+        speculative sketches—updated whenever a result feels worth capturing.
+      </p>
+
+      <ul class="detail-list">
+        <li>
+          <span class="list-icon">🦿</span>
+          Human-to-robot motion translation & teleoperation systems
+        </li>
+        <li>
+          <span class="list-icon">🧠</span>
+          Vision-language-action pipelines & open-vocabulary object reasoning
+        </li>
+        <li>
+          <span class="list-icon">🔌</span>
+          Hardware-software integration for robotic manipulation platforms
+        </li>
+        <li>
+          <span class="list-icon">🛰️</span>
+          Multi-sensor perception: RGB-D, IMU, stereo, and depth-aware safety layers
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MUSICS -->
+  <section class="grid-columns" id="music">
+    <div class="page-title">
+      <h2>Beyond Work</h2>
+      <h3>Music & inspirations</h3>
+    </div>
+  </section>
+  
+  <section class="grid-columns info-aside">
+    <article class="info-card">
+      <h3>Band & production</h3>
+      <ul>
+        <li>Bassist in a Chinese rock band and a JPOP band</li>
+        <li>Write songs and basslines with performance 10+</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>Practice playlists</h3>
+      <ul>
+        <li>Vulfpeck — Beastly</li>
+        <li>Stevie Wonder — Sir Duke</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>Recent listens</h3>
+      <ul>
+        <li>Radiohead · in Rainbows</li>
+        <li>Deca Joins · 浴室</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>Get in touch</h3>
+      <ul>
+        <li><a href="mailto:yeboxuan@gmail.com">yeboxuan@gmail.com</a></li>
+        <li><a href="https://github.com/YBX420" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero Section Enhancements */
+  .hero-greeting {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.05em; /* 增加字间距 */
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .hero-description {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: 55ch;
+  }
+  
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  
+  .hero-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  
+  /* Hero Facts Enhancement */
+  .hero-facts dl {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .fact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  
+  .fact-item:last-child {
+    border-bottom: none;
+  }
+  
+  .fact-item dt {
+    margin-bottom: 0;
+  }
+  
+  .fact-item dd {
+    text-align: right;
+  }
+  
+  .status-available {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: #34a853;
+  }
+  
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34a853;
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  .meta-note {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+  
+  /* Detail List Enhancement */
+  .detail-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  
+  .list-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  
+  /* Skills Grid */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+  
+  .skill-tag {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .skill-tag:hover {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  
+  /* Education Timeline */
+  .education-timeline {
+    margin-top: var(--space-5);
+    position: relative;
+    padding-left: var(--space-6);
+  }
+  
+  .education-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--color-border-light);
+  }
+  
+  .timeline-item {
+    position: relative;
+    padding-bottom: var(--space-5);
+  }
+  
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    left: calc(-1 * var(--space-6) + 3px);
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 2px solid var(--color-background);
+  }
+  
+  .timeline-content h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: var(--space-1);
+    color: var(--color-text);
+  }
+  
+  .timeline-content p {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+  
+  .timeline-date {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  /* View All Button Wrapper */
+  .view-all-wrapper {
+    grid-column: span 12;
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-6);
+  }
+  
+  /* Project Feature as Link */
+  a.project-feature {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-greeting {
+      font-size: 1rem;
+    }
+    
+    .hero-actions {
+      flex-direction: column;
+    }
+    
+    .hero-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .breadcrumb {
+      gap: var(--space-1);
+    }
+    
+    .breadcrumb .chip {
+      font-size: 0.6875rem;
+      padding: var(--space-1) var(--space-2);
+    }
+  }
+</style>

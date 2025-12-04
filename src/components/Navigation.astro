@@ -1,0 +1,26 @@
+---
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/library', label: 'Library' },
+  { href: '/about', label: 'About' },
+  { href: '/library/cv', label: 'CV' }
+];
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+---
+
+<nav class="navigation">
+  {links.map((link) => {
+    const normalizedHref = link.href === '/' ? '/' : `/${link.href.replace(/^\/+/, '')}`;
+    const isActive =
+      currentPath === normalizedHref ||
+      (normalizedHref !== '/' && currentPath.startsWith(normalizedHref));
+    return (
+      <a href={normalizedHref} aria-current={isActive ? 'page' : undefined}>
+        {link.label}
+      </a>
+    );
+  })}
+</nav>
+

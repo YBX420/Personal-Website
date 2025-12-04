@@ -1,0 +1,62 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  grain?: boolean;
+  aspectRatio?: string;
+}
+
+const { src, alt, caption, grain = false, aspectRatio } = Astro.props as Props;
+---
+
+<figure class:list={['image-frame', { grain }]}>
+  <div class="image-frame__media" style={aspectRatio ? `aspect-ratio: ${aspectRatio}` : undefined}>
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .image-frame {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .image-frame__media {
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-frame__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .image-frame:hover .image-frame__media img {
+    transform: scale(1.02);
+  }
+
+  .image-frame.grain .image-frame__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" opacity="0.03"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');
+    mix-blend-mode: multiply;
+    border-radius: inherit;
+  }
+
+  .image-frame figcaption {
+    font-size: 0.8125rem;
+    color: var(--color-text-tertiary);
+    line-height: 1.4;
+  }
+</style>

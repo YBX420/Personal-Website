@@ -1,0 +1,506 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'zh';
+const t = useTranslations(lang);
+
+// Get featured projects (first 3) and merge with Chinese data
+const featuredProjects = projects.slice(0, 3).map(p => ({
+  ...p,
+  ...(p.zh || {})
+}));
+---
+
+<BaseLayout title="叶博轩 | Boxuan Ye" lang={lang}>
+  <!-- HERO SECTION -->
+  <section class="grid-columns" id="info">
+    <div class="page-hero">
+      <div class="page-hero__intro">
+        <p class="breadcrumb">
+          <span class="chip chip-primary">机器人</span>
+          <span class="chip chip-primary">计算机视觉</span>
+          <span class="chip chip-primary">设计工程</span>
+        </p>
+        <h1 class="animate-fade-in-up">
+          <span class="hero-greeting">{t('hero.greeting')}</span>
+          <strong>叶博轩 (Boxuan Ye)</strong>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up stagger-1">
+          {t('hero.subtitle')}
+        </p>
+        <p class="hero-description animate-fade-in-up stagger-2">
+          我致力于机器人技术、交互设计和计算系统的融合领域——构建兼具技术精度与编辑设计般清晰冷静的工具。我的实践涵盖遥操作、单样本 6D 姿态估计、儿童交互产品，以及对未来农业和软基础设施的推测性研究。
+        </p>
+        <div class="hero-actions animate-fade-in-up stagger-3">
+          <a href="#projects" class="btn btn-primary">
+            {t('hero.view_projects')}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="/about" class="btn btn-outline">{t('hero.about_me')}</a>
+        </div>
+      </div>
+
+      <aside class="page-hero__meta animate-fade-in-up stagger-2">
+        <div class="hero-facts">
+          <dl>
+            <div class="fact-item">
+              <dt>{t('hero.based_in')}</dt>
+              <dd>英国伦敦</dd>
+            </div>
+            <div class="fact-item">
+              <dt>{t('hero.background')}</dt>
+              <dd>设计工程</dd>
+            </div>
+            <div class="fact-item">
+              <dt>{t('hero.focus')}</dt>
+              <dd>机器人 · 计算机视觉 · 交互</dd>
+            </div>
+            <div class="fact-item">
+              <dt>{t('hero.status')}</dt>
+              <dd class="status-available">
+                <span class="status-dot"></span>
+                {t('hero.open_to_opportunities')}
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <p class="meta-note">
+          目前就读于<strong>帝国理工学院戴森设计工程学院</strong>。
+          专注于研究机器人技术、计算机视觉和叙事系统如何支持人类的日常行为。
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- WORKING EXPERIENCES -->
+  <section class="grid-columns detail-grid" id="experience">
+    <div class="detail-column">
+      <h2>{t('section.working_experiences')}</h2>
+      <h3>机器人 · AI · 设计工程</h3>
+      <p>
+          我的工作处于机器人操控、感知和交互设计的交叉点。我构建能够理解物体、响应人类动作并具有易读性的系统。我的大部分实践融合了 RGB-D 感知、嵌入式硬件、制造工具和行为驱动的界面。
+          项目范围从遥操作流程和开放词汇 6D 姿态估计，到儿童交互设备和用于日常环境的柔软、安静的工具。
+      </p>
+
+      <ul class="detail-list">
+        <li>
+          <span class="list-icon">🤖</span>
+            人形机器人的混合现实遥操作
+        </li>
+        <li>
+          <span class="list-icon">👁️</span>
+          开放词汇单样本 6D 姿态估计流程
+        </li>
+        <li>
+          <span class="list-icon">🎨</span>
+          面向 0–6 岁儿童的可教学交互设备
+        </li>
+      </ul>
+    </div>
+
+    <div class="detail-column">
+      <h2>界面与交互</h2>
+      <h3>软技术与平静工具</h3>
+
+      <p>
+        我感兴趣的是技术系统如何给人以温和的感觉——机器人、传感和数据集如何被塑造成安静、易读的工具，而不是嘈杂的复杂系统。我的工作通常侧重于交互行为：微反馈、空间清晰度以及图表和控制表面的视觉组织。
+      </p>
+
+      <p>
+        我在原型设计中混合使用嵌入式控制器、RGB-D 摄像头、运动传感器和计算流程，并辅以干净的编辑式 UI 层，用于调试、遥操作和文档记录。
+      </p>
+      
+      <div class="skills-grid">
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">ROS</div>
+        <div class="skill-tag">OpenCV</div>
+        <div class="skill-tag">PyTorch</div>
+        <div class="skill-tag">Blender</div>
+        <div class="skill-tag">Arduino</div>
+        <div class="skill-tag">Figma</div>
+        <div class="skill-tag">React</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="grid-columns" id="projects">
+    <div class="page-title">
+      <h2>{t('section.projects')}</h2>
+      <h3>精选作品与实验</h3>
+    </div>
+  </section>
+
+  <section class="project-showcase">
+    {featuredProjects.map((project, index) => (
+      <a href={`/zh/work/${project.slug}`} class="project-feature" style={`--delay: ${index * 0.1}s`}>
+        <figure class="project-feature__media">
+          <img 
+            src={project.hero || project.cover} 
+            alt={project.title}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </figure>
+        <div class="project-feature__content">
+          <span class="project-meta">{project.category} · {project.year}</span>
+          <h3>{project.title}</h3>
+          <p>{project.excerpt}</p>
+          <span class="project-link">
+            查看项目
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+    ))}
+    
+    <div class="view-all-wrapper">
+      <a href="/zh/work" class="btn btn-secondary">
+        查看所有项目
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="grid-columns detail-grid" id="education">
+    <div class="detail-column">
+      <h2>{t('section.education')}</h2>
+      <h3>机器人，交互，软基础设施</h3>
+
+      <p>
+        我目前的工作在工程和叙事系统之间转换，探索如何以清晰、情感距离和精确度设计工具——类似于编辑设计的逻辑。
+      </p>
+
+      <div class="education-timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2023 - 至今</span>
+            <h4>设计工程硕士 (MEng)</h4>
+            <p>帝国理工学院 · 戴森设计工程学院</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2020 - 2023</span>
+            <h4>高中</h4>
+            <p>主修数学、物理和计算机</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-column">
+      <h2>{t('section.research')}</h2>
+      <h3>活文档</h3>
+
+      <p>
+        我维护着一个小型的实验、图表、代码笔记、数据集运行和推测性草图的档案——只要有值得记录的结果就会更新。
+      </p>
+
+      <ul class="detail-list">
+        <li>
+          <span class="list-icon">🦿</span>
+          人到机器人的运动转换与遥操作系统
+        </li>
+        <li>
+          <span class="list-icon">🧠</span>
+          视觉-语言-行动流程与开放词汇物体推理
+        </li>
+        <li>
+          <span class="list-icon">🔌</span>
+          机器人操作平台的软硬件集成
+        </li>
+        <li>
+          <span class="list-icon">🛰️</span>
+          多传感器感知：RGB-D、IMU、立体视觉和深度安全层
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MUSICS -->
+  <section class="grid-columns" id="music">
+    <div class="page-title">
+      <h2>{t('section.music')}</h2>
+      <h3>音乐与灵感</h3>
+    </div>
+  </section>
+  
+  <section class="grid-columns info-aside">
+    <article class="info-card">
+      <h3>乐队与制作</h3>
+      <ul>
+        <li>中国摇滚乐队和 JPOP 乐队贝斯手</li>
+        <li>创作歌曲和贝斯线，演出经验 10+</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>练习歌单</h3>
+      <ul>
+        <li>Vulfpeck — Beastly</li>
+        <li>Stevie Wonder — Sir Duke</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>最近在听</h3>
+      <ul>
+        <li>Radiohead · in Rainbows</li>
+        <li>Deca Joins · 浴室</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>联系方式</h3>
+      <ul>
+        <li><a href="mailto:yeboxuan@gmail.com">yeboxuan@gmail.com</a></li>
+        <li><a href="https://github.com/YBX420" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero Section Enhancements */
+  .hero-greeting {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.05em;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .hero-description {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    max-width: 55ch;
+  }
+  
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  
+  .hero-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  
+  /* Hero Facts Enhancement */
+  .hero-facts dl {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .fact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  
+  .fact-item:last-child {
+    border-bottom: none;
+  }
+  
+  .fact-item dt {
+    margin-bottom: 0;
+  }
+  
+  .fact-item dd {
+    text-align: right;
+  }
+  
+  .status-available {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: #34a853;
+  }
+  
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34a853;
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  .meta-note {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+  
+  /* Detail List Enhancement */
+  .detail-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  
+  .list-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  
+  /* Skills Grid */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+  
+  .skill-tag {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .skill-tag:hover {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  
+  /* Education Timeline */
+  .education-timeline {
+    margin-top: var(--space-5);
+    position: relative;
+    padding-left: var(--space-6);
+  }
+  
+  .education-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--color-border-light);
+  }
+  
+  .timeline-item {
+    position: relative;
+    padding-bottom: var(--space-5);
+  }
+  
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    left: calc(-1 * var(--space-6) + 3px);
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 2px solid var(--color-background);
+  }
+  
+  .timeline-content h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: var(--space-1);
+    color: var(--color-text);
+  }
+  
+  .timeline-content p {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+  
+  .timeline-date {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  /* View All Button Wrapper */
+  .view-all-wrapper {
+    grid-column: span 12;
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-6);
+  }
+  
+  /* Project Feature as Link */
+  a.project-feature {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-greeting {
+      font-size: 1rem;
+    }
+    
+    .hero-actions {
+      flex-direction: column;
+    }
+    
+    .hero-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .breadcrumb {
+      gap: var(--space-1);
+    }
+    
+    .breadcrumb .chip {
+      font-size: 0.6875rem;
+      padding: var(--space-1) var(--space-2);
+    }
+  }
+</style>
+

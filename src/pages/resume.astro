@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="CV" description="Boxuan Ye's CV - Design Engineering at Imperial College London">
+  <!-- Page Header -->
+  <section class="resume-header">
+    <span class="page-label">CV</span>
+    <h1>Curriculum Vitae</h1>
+    <p class="header-description">
+      Design Engineering student at Imperial College London, specializing in robotics, 
+      computer vision, and interaction design.
+    </p>
+    <div class="header-actions">
+      <a href="/resume.pdf" download="Boxuan_Ye_Resume.pdf" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download CV
+      </a>
+      <a href="/resume.pdf" target="_blank" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        Open in New Tab
+      </a>
+    </div>
+  </section>
+
+  <!-- PDF Viewer Container -->
+  <section class="pdf-container">
+    <div class="pdf-wrapper">
+      <object 
+        data="/resume.pdf" 
+        type="application/pdf" 
+        class="pdf-embed"
+        aria-label="Resume PDF viewer"
+      >
+        <!-- Fallback for browsers that don't support embedded PDFs -->
+        <div class="pdf-fallback">
+          <div class="fallback-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <h3>PDF Preview Unavailable</h3>
+          <p>Your browser doesn't support embedded PDFs. Please download the file to view it.</p>
+          <a href="/resume.pdf" download="Boxuan_Ye_Resume.pdf" class="btn btn-primary">
+            Download Resume
+          </a>
+        </div>
+      </object>
+    </div>
+    
+    <!-- PDF Navigation Controls -->
+    <div class="pdf-controls">
+      <span class="pdf-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        Scroll to navigate through pages
+      </span>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-grid">
+      <a href="mailto:hello@boxuanye.com" class="contact-card">
+        <div class="contact-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <div class="contact-card__content">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">hello@boxuanye.com</span>
+        </div>
+      </a>
+      
+      <a href="https://github.com/boxuanye" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </div>
+        <div class="contact-card__content">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">@boxuanye</span>
+        </div>
+      </a>
+      
+      <a href="https://linkedin.com/in/boxuanye" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </div>
+        <div class="contact-card__content">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">Boxuan Ye</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Page Header */
+  .resume-header {
+    margin-bottom: var(--space-8);
+    max-width: 700px;
+  }
+  
+  .page-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .resume-header h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-4);
+  }
+  
+  .header-description {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  
+  .header-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  /* PDF Container */
+  .pdf-container {
+    margin-bottom: var(--space-9);
+  }
+  
+  .pdf-wrapper {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .pdf-embed {
+    width: 100%;
+    height: 85vh;
+    min-height: 600px;
+    border: none;
+    display: block;
+  }
+  
+  /* PDF Fallback */
+  .pdf-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-10);
+    text-align: center;
+    min-height: 400px;
+  }
+  
+  .fallback-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    background: var(--color-surface-variant);
+    border-radius: 50%;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .pdf-fallback h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: var(--space-2);
+  }
+  
+  .pdf-fallback p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-5);
+    max-width: 400px;
+  }
+  
+  /* PDF Controls */
+  .pdf-controls {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+  
+  .pdf-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    color: var(--color-text-tertiary);
+  }
+  
+  /* Contact Section */
+  .contact-section {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+  
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .contact-card:hover {
+    background: var(--color-surface-variant);
+    transform: translateY(-2px);
+  }
+  
+  .contact-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--color-background);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+  
+  .contact-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .contact-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .contact-value {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .pdf-embed {
+      height: 70vh;
+      min-height: 500px;
+    }
+    
+    .header-actions {
+      flex-direction: column;
+    }
+    
+    .header-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+
+
+

@@ -1,0 +1,438 @@
+---
+import Navigation from '../components/Navigation.astro';
+import '../styles/global.css';
+
+const siteName = 'Boxuan Ye';
+const {
+  title = 'Home',
+  description = 'Robotics and design engineering, building tools that combine technical precision with calm clarity.'
+} = Astro.props;
+const pageTitle = title ? `${title} · ${siteName}` : siteName;
+
+// Determine if we're on the home page
+const currentPath = Astro.url.pathname;
+const isHomePage = currentPath === '/' || currentPath === '';
+
+// Navigation items - different for home page (anchors) vs other pages
+const homeNavItems = [
+  { href: '#info', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#education', label: 'Education' },
+  { href: '#music', label: 'Music' },
+];
+
+const globalNavItems = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/resume', label: 'CV' },
+  { href: '/about', label: 'About' },
+];
+
+const navItems = isHomePage ? homeNavItems : globalNavItems;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/ye3d.svg" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://images.unsplash.com" />
+  </head>
+  <body>
+    <header class="global-bar" id="global-bar">
+      <div class="global-bar__inner">
+        <a class="site-logo site-logo--bar" href="/" aria-label={siteName}>
+          <img src="/ye3d.svg" alt={`${siteName} logomark`} width="36" height="36" />
+        </a>
+        
+        <nav class="global-bar__nav" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const isActive = !isHomePage && currentPath.startsWith(item.href) && item.href !== '/';
+            const isExactHome = !isHomePage && item.href === '/' && currentPath === '/';
+            return (
+              <a 
+                href={item.href} 
+                class:list={[{ 'is-active': isActive || isExactHome }]}
+                data-spy-link={isHomePage && item.href.startsWith('#') ? true : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+        
+        <div class="global-bar__actions">
+          <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          
+          <div class="lang-toggle" role="group" aria-label="Select language">
+            <button type="button">中</button>
+            <button type="button" class="is-active">EN</button>
+          </div>
+          
+          <button type="button" class="global-bar__search" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav__header">
+        <a class="site-logo" href="/" aria-label={siteName}>
+          <img src="/ye3d.svg" alt={`${siteName} logomark`} width="36" height="36" />
+        </a>
+        <button type="button" class="mobile-nav__close" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-nav__links">
+        {globalNavItems.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </div>
+    </nav>
+    
+    <div class="grid-shell">
+      <main class="site-main">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <p>© {new Date().getFullYear()} {siteName}. Design Engineering at Imperial College London.</p>
+      </footer>
+    </div>
+    
+    <div id="custom-cursor"></div>
+    
+    <script is:inline>
+      // ============================================
+      // SCROLL SPY FOR HOME PAGE
+      // ============================================
+      const links = Array.from(document.querySelectorAll('[data-spy-link]'));
+      if (links.length > 0) {
+        const sectionToLink = new Map();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (visible.length > 0) {
+              const link = sectionToLink.get(visible[0].target);
+              if (link) {
+                links.forEach((item) => item.classList.toggle('is-active', item === link));
+              }
+            }
+          },
+          {
+            rootMargin: '-40% 0px -50% 0px',
+            threshold: [0, 0.25, 0.5, 0.75, 1]
+          }
+        );
+
+        links.forEach((link) => {
+          const id = link.getAttribute('href') || '';
+          const target = id.startsWith('#') ? document.querySelector(id) : null;
+          if (target) {
+            sectionToLink.set(target, link);
+            observer.observe(target);
+          }
+        });
+      }
+
+      // ============================================
+      // NAVBAR SCROLL EFFECT
+      // ============================================
+      const globalBar = document.getElementById('global-bar');
+      let lastScrollY = 0;
+      
+      window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        
+        if (currentScrollY > 10) {
+          globalBar.classList.add('scrolled');
+        } else {
+          globalBar.classList.remove('scrolled');
+        }
+        
+        lastScrollY = currentScrollY;
+      }, { passive: true });
+
+      // ============================================
+      // MOBILE NAVIGATION
+      // ============================================
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+      const mobileNavClose = document.querySelector('.mobile-nav__close');
+      
+      function openMobileNav() {
+        mobileNav.classList.add('is-open');
+        mobileNavOverlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+      
+      function closeMobileNav() {
+        mobileNav.classList.remove('is-open');
+        mobileNavOverlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+      
+      mobileMenuBtn?.addEventListener('click', openMobileNav);
+      mobileNavClose?.addEventListener('click', closeMobileNav);
+      mobileNavOverlay?.addEventListener('click', closeMobileNav);
+      
+      // Close on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+          closeMobileNav();
+        }
+      });
+
+      // ============================================
+      // CUSTOM CURSOR
+      // ============================================
+      const cursor = document.getElementById('custom-cursor');
+      const interactiveElements = 'a, button, [role="button"], input, textarea, select';
+      let mouseX = 0, mouseY = 0;
+      let cursorX = 0, cursorY = 0;
+      let currentTarget = null;
+      let isVisible = false;
+      let isFirstMove = true;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        // Fix: Jump to initial position on first move
+        if (isFirstMove) {
+          cursorX = mouseX;
+          cursorY = mouseY;
+          isFirstMove = false;
+        }
+        
+        if (!isVisible) {
+          isVisible = true;
+          cursor.style.opacity = '1';
+        }
+      });
+
+      document.addEventListener('mouseleave', () => {
+        isVisible = false;
+        cursor.style.opacity = '0';
+      });
+
+      // Hover detection
+      document.querySelectorAll(interactiveElements).forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursor.classList.add('hover');
+          currentTarget = el;
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('hover');
+          currentTarget = null;
+        });
+      });
+
+      // Project feature hover
+      document.querySelectorAll('.project-feature, .project-card, .info-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursor.classList.add('hover');
+          currentTarget = el;
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('hover');
+          currentTarget = null;
+        });
+      });
+
+      // Click detection
+      document.addEventListener('mousedown', () => cursor.classList.add('click'));
+      document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+
+      // Smooth cursor follow with magnetic snap
+      function updateCursor() {
+        let targetX = mouseX;
+        let targetY = mouseY;
+
+        if (currentTarget) {
+          const rect = currentTarget.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const distance = Math.hypot(mouseX - centerX, mouseY - centerY);
+          
+          if (distance < 100) {
+            const pull = Math.max(0, 1 - distance / 100) * 0.3;
+            targetX = mouseX + (centerX - mouseX) * pull;
+            targetY = mouseY + (centerY - mouseY) * pull;
+          }
+        }
+
+        cursorX += (targetX - cursorX) * 0.12;
+        cursorY += (targetY - cursorY) * 0.12;
+
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+
+        requestAnimationFrame(updateCursor);
+      }
+
+      updateCursor();
+
+      // ============================================
+      // INTERSECTION OBSERVER FOR ANIMATIONS
+      // ============================================
+      const animatedElements = document.querySelectorAll('.animate-on-scroll');
+      
+      if (animatedElements.length > 0) {
+        const animationObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                animationObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+          }
+        );
+
+        animatedElements.forEach((el) => animationObserver.observe(el));
+      }
+    </script>
+    
+    <style is:global>
+      /* Mobile Navigation Styles */
+      .mobile-menu-btn {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: var(--color-surface);
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-secondary);
+        transition: background var(--duration-fast) var(--ease-out);
+      }
+      
+      .mobile-menu-btn:hover {
+        background: var(--color-surface-variant);
+      }
+      
+      .mobile-nav-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--duration-normal) var(--ease-out), visibility var(--duration-normal);
+        z-index: 1001;
+      }
+      
+      .mobile-nav-overlay.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .mobile-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(320px, 85vw);
+        height: 100vh;
+        background: var(--color-background);
+        transform: translateX(100%);
+        transition: transform var(--duration-normal) var(--ease-out);
+        z-index: 1002;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow-xl);
+      }
+      
+      .mobile-nav.is-open {
+        transform: translateX(0);
+      }
+      
+      .mobile-nav__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-4);
+        border-bottom: 1px solid var(--color-border-light);
+      }
+      
+      .mobile-nav__close {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: var(--color-surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-secondary);
+      }
+      
+      .mobile-nav__links {
+        display: flex;
+        flex-direction: column;
+        padding: var(--space-4);
+        gap: var(--space-1);
+      }
+      
+      .mobile-nav__links a {
+        padding: var(--space-4);
+        font-size: 1.125rem;
+        font-weight: 500;
+        color: var(--color-text);
+        border-radius: var(--radius-md);
+        transition: background var(--duration-fast) var(--ease-out);
+      }
+      
+      .mobile-nav__links a:hover {
+        background: var(--color-surface);
+      }
+      
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: flex;
+        }
+        
+        .lang-toggle {
+          display: none;
+        }
+      }
+    </style>
+  </body>
+</html>

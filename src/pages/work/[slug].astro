@@ -1,0 +1,553 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ImageFrame from '../../components/ImageFrame.astro';
+import { getProject, projects } from '../../data/projects';
+
+export const getStaticPaths = () =>
+  projects.map((project) => ({
+    params: { slug: project.slug }
+  }));
+
+const { slug } = Astro.params;
+const project = slug ? getProject(slug) : undefined;
+
+if (!project) {
+  return Astro.redirect('/work');
+}
+
+const pageTitle = project.title;
+
+// Get related projects (exclude current)
+const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
+---
+
+<BaseLayout title={pageTitle} description={project.excerpt}>
+  <!-- Back Navigation -->
+  <nav class="back-nav">
+    <a href="/work" class="back-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Work
+    </a>
+  </nav>
+
+  <!-- Project Header -->
+  <section class="project-header">
+    <div class="project-header__meta">
+      <span class="chip chip-primary">{project.category}</span>
+      <span class="project-year">{project.year}</span>
+    </div>
+    <h1 class="project-header__title">{project.title}</h1>
+    <p class="project-header__excerpt">{project.excerpt}</p>
+  </section>
+
+  <!-- Hero Image -->
+  <section class="project-hero">
+    <ImageFrame
+      src={project.hero}
+      alt={`${project.title} hero image`}
+      grain={true}
+    />
+  </section>
+
+  <!-- Project Content -->
+  <section class="grid-columns project-content">
+    <div class="content-main">
+      {project.overview && (
+        <>
+          <h2>Overview</h2>
+          <p>{project.overview}</p>
+        </>
+      )}
+      
+      {project.approach && (
+        <>
+          <h2>Approach</h2>
+          <p>{project.approach}</p>
+        </>
+      )}
+      
+      {project.deliverables && (
+        <>
+          <h2>Deliverables</h2>
+          <p>{project.deliverables}</p>
+        </>
+      )}
+
+      {!project.overview && !project.approach && !project.deliverables && (
+        <p>No detailed description available for this project.</p>
+      )}
+    </div>
+    
+    <aside class="content-sidebar">
+      <div class="sidebar-card">
+        <h4>Project Details</h4>
+        <dl class="project-details">
+          <div class="detail-row">
+            <dt>Category</dt>
+            <dd>{project.category}</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+        </dl>
+        
+        {project.tools && project.tools.length > 0 && (
+          <div class="tools-section">
+            <h4>Tools & Technologies</h4>
+            <div class="tools-tags">
+              {project.tools.map((tool) => (
+                <span class="tool-tag">{tool}</span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </aside>
+  </section>
+
+  <!-- PDF Document -->
+  {project.pdf && (
+    <section class="project-pdf">
+      <div class="pdf-header">
+        <h2 class="pdf-title">Project Documentation</h2>
+        <div class="pdf-actions">
+          <a href={project.pdf} download class="btn btn-secondary btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download PDF
+          </a>
+          <a href={project.pdf} target="_blank" class="btn btn-outline btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            Open in New Tab
+          </a>
+        </div>
+      </div>
+      <div class="pdf-wrapper">
+        <object 
+          data={`${project.pdf}#view=FitH&pagemode=none`}
+          type="application/pdf" 
+          class="pdf-embed"
+          aria-label="Project PDF documentation"
+        >
+          <div class="pdf-fallback">
+            <p>PDF preview not available. <a href={project.pdf} download>Download the PDF</a> to view.</p>
+          </div>
+        </object>
+      </div>
+      <p class="pdf-hint">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        Scroll horizontally to view pages
+      </p>
+    </section>
+  )}
+
+  <!-- Gallery -->
+  {project.gallery.length > 0 && (
+    <section class="project-gallery">
+      <h2 class="gallery-title">Gallery</h2>
+      <div class="gallery-grid">
+        {project.gallery.map((figure) => (
+          <ImageFrame src={figure.src} alt={figure.alt} caption={figure.caption} grain={true} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Related Projects -->
+  {relatedProjects.length > 0 && (
+    <section class="related-projects">
+      <h2 class="related-title">More Projects</h2>
+      <div class="related-grid">
+        {relatedProjects.map((p) => (
+          <a href={`/work/${p.slug}`} class="related-card">
+            <div class="related-card__image">
+              <img src={p.cover} alt={p.title} loading="lazy" />
+            </div>
+            <div class="related-card__content">
+              <span class="related-meta">{p.category} · {p.year}</span>
+              <h3>{p.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  /* Back Navigation */
+  .back-nav {
+    margin-bottom: var(--space-6);
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .back-link:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+  
+  /* Project Header */
+  .project-header {
+    max-width: 800px;
+    margin-bottom: var(--space-8);
+  }
+  
+  .project-header__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  
+  .project-year {
+    font-size: 0.875rem;
+    color: var(--color-text-tertiary);
+  }
+  
+  .project-header__title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-4);
+  }
+  
+  .project-header__excerpt {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 60ch;
+    margin: 0;
+  }
+  
+  /* Hero Image */
+  .project-hero {
+    margin-bottom: var(--space-9);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+  
+  /* Project Content */
+  .project-content {
+    margin-bottom: var(--space-9);
+  }
+  
+  .content-main {
+    grid-column: span 8;
+    max-width: 65ch;
+  }
+  
+  .content-main h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-top: var(--space-7);
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+  
+  .content-main h2:first-child {
+    margin-top: 0;
+  }
+  
+  .content-main p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  
+  .content-sidebar {
+    grid-column: span 4;
+  }
+  
+  .sidebar-card {
+    background: var(--color-surface);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    position: sticky;
+    top: calc(var(--space-8) + 60px);
+  }
+  
+  .sidebar-card h4 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .project-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+  
+  .detail-row dt {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+  
+  .detail-row dd {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    margin: 0;
+  }
+  
+  /* Tools Section */
+  .tools-section {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .tools-section h4 {
+    margin-bottom: var(--space-3);
+  }
+  
+  .tools-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  
+  .tool-tag {
+    display: inline-flex;
+    padding: var(--space-1) var(--space-3);
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: var(--color-background);
+    color: var(--color-primary);
+    border-radius: var(--radius-full);
+  }
+  
+  /* PDF Section */  
+  .pdf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  
+  .pdf-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin: 0;
+  }
+  
+  .pdf-actions {
+    display: flex;
+    gap: var(--space-2);
+  }
+  
+  .btn-sm {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.8125rem;
+  }
+  
+  .pdf-wrapper {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    /* 横屏 PDF 优化：按宽高比计算高度，确保一页完整显示 */
+    aspect-ratio: 16 / 9;  /* 横屏比例，可根据实际 PDF 调整 */
+    max-height: 85vh;
+  }
+  
+  .pdf-embed {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  
+  .pdf-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    text-align: center;
+    color: var(--color-text-secondary);
+    height: 100%;
+  }
+  
+  .pdf-fallback a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  
+  /* 横屏 PDF 容器 - 全宽显示 */
+  .project-pdf {
+    margin-bottom: var(--space-9);
+  }
+  
+  .pdf-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-size: 0.8125rem;
+    color: var(--color-text-tertiary);
+  }
+  
+  /* Gallery */
+  .project-gallery {
+    margin-bottom: var(--space-9);
+  }
+  
+  .gallery-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+  
+  /* Related Projects */
+  .related-projects {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .related-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+  
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--duration-normal) var(--ease-out);
+  }
+  
+  .related-card:hover {
+    transform: translateY(-4px);
+  }
+  
+  .related-card__image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  
+  .related-card__image img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+  
+  .related-card:hover .related-card__image img {
+    transform: scale(1.05);
+  }
+  
+  .related-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  
+  .related-meta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+  
+  .related-card h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin: 0;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  
+  .related-card:hover h3 {
+    color: var(--color-primary);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .content-main,
+    .content-sidebar {
+      grid-column: span 12;
+    }
+    
+    .content-sidebar {
+      order: -1;
+    }
+    
+    .sidebar-card {
+      position: static;
+    }
+    
+    .gallery-grid,
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageFrame from '../components/ImageFrame.astro';
+import { photos } from '../data/photos';
+---
+
+<BaseLayout title="Photos" description="Visual notes, studio documentation, and fieldwork by Boxuan Ye.">
+  <!-- Page Header -->
+  <section class="photos-header">
+    <span class="page-label">Photos</span>
+    <h1>Visual Archive</h1>
+    <p class="header-description">
+      Visual notes, studio documentation, and fieldwork. A collection of moments from robotics labs, 
+      design studios, and everyday observations.
+    </p>
+  </section>
+
+  <!-- Photo Grid -->
+  <section class="photo-masonry">
+    {photos.map((photo, index) => (
+      <div 
+        class={`photo-item ${photo.colSpan === 2 ? 'photo-item--wide' : ''}`}
+        style={`--delay: ${index * 0.05}s`}
+      >
+        <div class="photo-wrapper">
+          <ImageFrame
+            src={photo.src}
+            alt={photo.alt}
+            grain={true}
+          />
+          <div class="photo-overlay">
+            <span class="photo-caption">{photo.caption}</span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Call to Action -->
+  <section class="photos-cta">
+    <div class="cta-content">
+      <h2>Want to see more?</h2>
+      <p>Check out my projects for detailed documentation and process work.</p>
+      <a href="/work" class="btn btn-primary">
+        View Projects
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Page Header */
+  .photos-header {
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+  }
+  
+  .page-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .photos-header h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-4);
+  }
+  
+  .header-description {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+  
+  /* Photo Masonry Grid */
+  .photo-masonry {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-9);
+  }
+  
+  .photo-item {
+    grid-column: span 4;
+    animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  
+  .photo-item--wide {
+    grid-column: span 8;
+  }
+  
+  .photo-wrapper {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  
+  .photo-wrapper :global(.image-frame) {
+    margin: 0;
+  }
+  
+  .photo-wrapper :global(.image-frame__media) {
+    border-radius: 0;
+  }
+  
+  .photo-wrapper :global(img) {
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+  
+  .photo-wrapper:hover :global(img) {
+    transform: scale(1.05);
+  }
+  
+  .photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0) 50%
+    );
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-4);
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  
+  .photo-wrapper:hover .photo-overlay {
+    opacity: 1;
+  }
+  
+  .photo-caption {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #fff;
+  }
+  
+  /* CTA Section */
+  .photos-cta {
+    padding: var(--space-9) 0;
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .cta-content {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .cta-content h2 {
+    font-size: 1.75rem;
+    font-weight: 400;
+    margin-bottom: var(--space-3);
+  }
+  
+  .cta-content p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .cta-content .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  /* Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .photo-item {
+      grid-column: span 6;
+    }
+    
+    .photo-item--wide {
+      grid-column: span 12;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .photo-item,
+    .photo-item--wide {
+      grid-column: span 12;
+    }
+  }
+</style>

@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout title="Work" description="Selected projects in robotics, computer vision, and interaction design by Boxuan Ye.">
+  <!-- Page Header -->
+  <section class="work-header">
+    <span class="page-label">Work</span>
+    <h1>Selected Projects</h1>
+    <p class="header-description">
+      Ongoing studies that move between robotics, computer vision, and interaction design. 
+      Each project explores how technical systems can be designed with clarity and precision.
+    </p>
+  </section>
+
+  <!-- Filter Tags (Optional - for future use) -->
+  <section class="filter-section">
+    <div class="filter-tags">
+      <button class="filter-tag is-active" data-filter="all">All</button>
+      <button class="filter-tag" data-filter="robotics">Robotics</button>
+      <button class="filter-tag" data-filter="cv">Computer Vision</button>
+      <button class="filter-tag" data-filter="interaction">Interaction</button>
+    </div>
+  </section>
+
+  <!-- Projects Grid -->
+  <section class="projects-grid">
+    {projects.map((project, index) => (
+      <article class="project-item" style={`--delay: ${index * 0.1}s`}>
+        <ProjectCard
+          title={project.title}
+          category={project.category}
+          year={project.year}
+          image={project.cover}
+          href={`/work/${project.slug}`}
+          excerpt={project.excerpt}
+        />
+      </article>
+    ))}
+  </section>
+
+  <!-- More Coming Soon -->
+  <section class="more-section">
+    <div class="more-content">
+      <div class="more-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+      </div>
+      <h2>More projects coming soon</h2>
+      <p>I'm always working on new experiments. Check back later or get in touch to discuss collaborations.</p>
+      <a href="/about" class="btn btn-outline">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Page Header */
+  .work-header {
+    margin-bottom: var(--space-6);
+    max-width: 700px;
+  }
+  
+  .page-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .work-header h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-4);
+  }
+  
+  .header-description {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+  
+  /* Filter Section */
+  .filter-section {
+    margin-bottom: var(--space-7);
+  }
+  
+  .filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  
+  .filter-tag {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+    border: none;
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .filter-tag:hover {
+    background: var(--color-surface-variant);
+    color: var(--color-text);
+  }
+  
+  .filter-tag.is-active {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  
+  /* Projects Grid */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-9);
+  }
+  
+  .project-item {
+    grid-column: span 6;
+    animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  
+  /* More Section */
+  .more-section {
+    padding: var(--space-9) 0;
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .more-content {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .more-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: var(--color-surface);
+    border-radius: 50%;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-5);
+  }
+  
+  .more-content h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: var(--space-3);
+  }
+  
+  .more-content p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-5);
+  }
+  
+  /* Animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .project-item {
+      grid-column: span 12;
+    }
+    
+    .filter-tags {
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: var(--space-2);
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .filter-tag {
+      flex-shrink: 0;
+    }
+  }
+</style>

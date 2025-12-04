@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, getEntryBySlug } from 'astro:content';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((entry) => ({
+    params: { slug: entry.slug }
+  }));
+}
+
+const { slug } = Astro.params;
+const entry = slug ? await getEntryBySlug('pages', slug) : undefined;
+
+if (!entry) {
+  return Astro.redirect('/library');
+}
+
+const { Content } = await entry.render();
+const { title, description, updated } = entry.data;
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Back Navigation -->
+  <nav class="back-nav">
+    <a href="/library" class="back-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Library
+    </a>
+  </nav>
+
+  <!-- Article -->
+  <article class="article">
+    <header class="article-header">
+      <span class="article-label">Library</span>
+      <h1>{title}</h1>
+      {updated && (
+        <p class="article-meta">Last updated: {updated}</p>
+      )}
+    </header>
+    
+    <div class="article-content">
+      <Content />
+    </div>
+  </article>
+
+  <!-- Footer Navigation -->
+  <nav class="article-footer">
+    <a href="/library" class="footer-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Library
+    </a>
+  </nav>
+</BaseLayout>
+
+<style>
+  /* Back Navigation */
+  .back-nav {
+    margin-bottom: var(--space-6);
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .back-link:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+  
+  /* Article */
+  .article {
+    max-width: 720px;
+  }
+  
+  .article-header {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  
+  .article-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+  
+  .article-header h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-4);
+  }
+  
+  .article-meta {
+    font-size: 0.875rem;
+    color: var(--color-text-tertiary);
+    margin: 0;
+  }
+  
+  /* Article Content */
+  .article-content {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  
+  .article-content :global(h2) {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+  
+  .article-content :global(h3) {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+    color: var(--color-text);
+  }
+  
+  .article-content :global(p) {
+    margin-bottom: var(--space-5);
+    color: var(--color-text-secondary);
+  }
+  
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    margin-bottom: var(--space-5);
+    padding-left: var(--space-5);
+  }
+  
+  .article-content :global(li) {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-secondary);
+  }
+  
+  .article-content :global(strong) {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  
+  .article-content :global(a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  
+  .article-content :global(a:hover) {
+    text-decoration: none;
+  }
+  
+  .article-content :global(blockquote) {
+    margin: var(--space-6) 0;
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--color-primary);
+    background: var(--color-surface);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  
+  .article-content :global(blockquote p) {
+    margin: 0;
+    font-style: italic;
+  }
+  
+  .article-content :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.15em 0.4em;
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+  }
+  
+  .article-content :global(pre) {
+    margin: var(--space-5) 0;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+  
+  .article-content :global(pre code) {
+    padding: 0;
+    background: none;
+  }
+  
+  .article-content :global(hr) {
+    margin: var(--space-8) 0;
+    border: none;
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  /* Footer Navigation */
+  .article-footer {
+    margin-top: var(--space-9);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border-light);
+  }
+  
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+  
+  .footer-link:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+</style>
