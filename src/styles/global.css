@@ -153,9 +153,28 @@ body {
   transition:
     top 0.5s cubic-bezier(0, 1, 0.1, 1),
     left 0.35s cubic-bezier(0, 1, 0.1, 1),
-    width 0.1s ease-out,
+    width 0.2s ease-out,
     height 0.2s ease-out,
+    border-radius 0.2s ease-out,
     opacity 0.15s ease-out;
+}
+
+/* Melt into a button: the cursor morphs to the target's size and corner
+   radius (set inline from JS) and pins to its centre, inverting the whole
+   control through the exclusion blend. */
+#custom-cursor.morph {
+  border-color: transparent;
+  transition:
+    top 0.15s cubic-bezier(0, 0.1, 0.1, 1),
+    left 0.15s cubic-bezier(0, 0.1, 0.1, 1),
+    width 0.2s cubic-bezier(0.2, 0, 0, 1),
+    height 0.2s cubic-bezier(0.2, 0, 0, 1),
+    border-radius 0.2s cubic-bezier(0.2, 0, 0, 1),
+    opacity 0.2s ease-out;
+}
+
+#custom-cursor.morph.click {
+  transform: translate3d(-50%, -50%, 0) scale(0.96);
 }
 
 #custom-cursor.click {

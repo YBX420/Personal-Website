@@ -221,14 +221,59 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
         // design.google-style: JS only writes the raw position; all easing
         // lives in CSS. Base state has no top/left transition (1:1, zero
         // lag); .hover / .leaving switch on the eased magnetic drift.
+        // Small, self-contained controls melt the cursor into their shape;
+        // large surfaces (cards) just grow the dot.
+        const morphSelector =
+          '.btn, button, .global-bar__nav a, .lang-btn, .chip, .skill-tag';
         const hoverSelector =
           'a, button, [role="button"], input, textarea, select, .project-feature, .project-card, .info-card';
         let isFirstMove = true;
         let leaveTimer = null;
+        let morphTarget = null;
+        let morphCenterX = 0;
+        let morphCenterY = 0;
+
+        function positionMorph(mx, my) {
+          // Pin to the control's centre with a slight magnetic follow
+          cursor.style.left = morphCenterX + (mx - morphCenterX) * 0.15 + 'px';
+          cursor.style.top = morphCenterY + (my - morphCenterY) * 0.15 + 'px';
+        }
+
+        function startMorph(el, mx, my) {
+          const rect = el.getBoundingClientRect();
+          morphTarget = el;
+          morphCenterX = rect.left + rect.width / 2;
+          morphCenterY = rect.top + rect.height / 2;
+
+          let radius = getComputedStyle(el).borderTopLeftRadius;
+          if (!radius || radius === '0px') {
+            radius = (rect.height + 8) / 2 + 'px'; // unrounded targets melt into a pill
+          }
+
+          clearTimeout(leaveTimer);
+          cursor.classList.remove('leaving', 'hover');
+          cursor.classList.add('morph');
+          cursor.style.width = rect.width + 8 + 'px';
+          cursor.style.height = rect.height + 8 + 'px';
+          cursor.style.borderRadius = radius;
+          positionMorph(mx, my);
+        }
+
+        function endMorph() {
+          morphTarget = null;
+          cursor.classList.remove('morph');
+          cursor.style.width = '';
+          cursor.style.height = '';
+          cursor.style.borderRadius = '';
+        }
 
         document.addEventListener('mousemove', (e) => {
-          cursor.style.left = e.clientX + 'px';
-          cursor.style.top = e.clientY + 'px';
+          if (morphTarget) {
+            positionMorph(e.clientX, e.clientY);
+          } else {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+          }
 
           if (isFirstMove) {
             isFirstMove = false;
@@ -245,6 +290,19 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
 
         // Hover detection via delegation — also covers elements added later
         document.addEventListener('mouseover', (e) => {
+          const morphEl = e.target.closest(morphSelector);
+          if (morphEl) {
+            if (morphEl !== morphTarget) startMorph(morphEl, e.clientX, e.clientY);
+            return;
+          }
+          if (morphTarget) {
+            endMorph();
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursor.classList.add('leaving');
+            leaveTimer = setTimeout(() => cursor.classList.remove('leaving'), 500);
+          }
+
           const target = e.target.closest(hoverSelector);
           if (target) {
             clearTimeout(leaveTimer);
@@ -260,6 +318,16 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
         // Click feedback
         document.addEventListener('mousedown', () => cursor.classList.add('click'));
         document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+
+        // Keep the melted cursor glued to its control while the page scrolls
+        window.addEventListener('scroll', () => {
+          if (morphTarget) {
+            const rect = morphTarget.getBoundingClientRect();
+            morphCenterX = rect.left + rect.width / 2;
+            morphCenterY = rect.top + rect.height / 2;
+            positionMorph(morphCenterX, morphCenterY);
+          }
+        }, { passive: true });
       } else if (cursor) {
         cursor.remove();
       }
