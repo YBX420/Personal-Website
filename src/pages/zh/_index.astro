@@ -13,7 +13,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
 }));
 ---
 
-<BaseLayout title="叶博轩 | Boxuan Ye" lang={lang}>
+<BaseLayout title="叶博煊 | Boxuan Ye" lang={lang}>
   <!-- HERO SECTION -->
   <section class="grid-columns" id="info">
     <div class="page-hero">
@@ -25,13 +25,13 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
         </p>
         <h1 class="animate-fade-in-up">
           <span class="hero-greeting">{t('hero.greeting')}</span>
-          <strong>叶博轩 (Boxuan Ye)</strong>
+          <strong>叶博煊 (Boxuan Ye)</strong>
         </h1>
         <p class="hero-subtitle animate-fade-in-up stagger-1">
           {t('hero.subtitle')}
         </p>
         <p class="hero-description animate-fade-in-up stagger-2">
-          我的工作横跨机器人、计算机视觉与具身智能——将基于学习的感知与可验证的安全规划相结合。当前研究方向是动态人群中无人机导航的可认证安全层；此前的工作涵盖混合现实遥操作、开放词汇 6D 姿态估计，以及面向人形机器人操作的视觉-语言-动作策略。
+          我的研究横跨机器人、计算机视觉与具身智能，关注如何把基于学习的感知和可验证的安全规划结合起来。目前在做动态人群中无人机导航的可认证安全层；此前做过人形机器人的混合现实遥操作、开放词汇 6D 位姿估计，以及视觉-语言-动作（VLA）策略部署。
         </p>
         <div class="hero-actions animate-fade-in-up stagger-3">
           <a href="#projects" class="btn btn-primary">
@@ -71,7 +71,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
         </div>
         <p class="meta-note">
           目前就读于<strong>帝国理工学院戴森设计工程学院</strong>，
-          并在系统与算法实验室（Systems and Algorithms Laboratory）从事无人机可认证安全导航研究。
+          在系统与算法实验室（Systems and Algorithms Laboratory）跟随 Dr David Boyle 做无人机可认证安全导航研究。
         </p>
       </aside>
     </div>
@@ -83,35 +83,35 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
       <h2>{t('section.working_experiences')}</h2>
       <h3>机器人 · AI · 设计工程</h3>
       <p>
-          我的工作处于机器人导航、操作与感知的交叉点。我构建的系统能够理解物体、预测人类运动，并对自身行为提供可验证的保证。近期工作包括：在帝国理工（导师 Dr David Boyle）研究四旋翼靠近行人飞行时的可认证安全层；在美的集团从事人形机器人遥操作与视觉-语言-动作策略部署；在库卡机器人（KUKA）从事具身智能研究。
+          我的工作集中在机器人导航、操作与感知的交叉领域：我希望做出来的系统不只是能理解物体、预测行人运动，还能对自己的行为给出可验证的保证。最近的经历包括在帝国理工研究四旋翼在行人附近飞行的可认证安全层，在美的集团中央研究院做人形机器人遥操作与 VLA 策略部署，以及在库卡机器人（KUKA）做具身智能相关研发。
       </p>
 
       <ul class="detail-list">
         <li>
           <span class="list-icon">🛸</span>
-          动态人群中无人机的可认证安全绕行导航
+          动态人群中无人机的可认证安全绕行规划
         </li>
         <li>
           <span class="list-icon">🤖</span>
-          混合现实遥操作与 π0.5 VLA 策略部署（人形机器人）
+          人形机器人的混合现实遥操作与 π0.5 VLA 策略部署
         </li>
         <li>
           <span class="list-icon">👁️</span>
-          开放词汇 6D 姿态估计流程
+          开放词汇 6D 位姿估计
         </li>
       </ul>
     </div>
 
     <div class="detail-column">
       <h2>界面与交互</h2>
-      <h3>软技术与平静工具</h3>
+      <h3>让技术安静下来</h3>
 
       <p>
-        我感兴趣的是技术系统如何给人以温和的感觉——机器人、传感和数据集如何被塑造成安静、易读的工具，而不是嘈杂的复杂系统。我的工作通常侧重于交互行为：微反馈、空间清晰度以及图表和控制表面的视觉组织。
+        我希望技术给人的感觉是温和的：机器人、传感器和数据不必是一团嘈杂的复杂性，也可以是安静、清晰、一眼能读懂的工具。做交互时我在意的是细节——微反馈、空间层次，以及图表和控制界面的视觉秩序。
       </p>
 
       <p>
-        我在原型设计中混合使用嵌入式控制器、RGB-D 摄像头、运动传感器和计算流程，并辅以干净的编辑式 UI 层，用于调试、遥操作和文档记录。
+        做原型时，我常用嵌入式控制器、RGB-D 相机和运动传感器把系统搭起来，再配上一层干净的界面，用来调试、遥操作和记录过程。
       </p>
       
       <div class="skills-grid">
@@ -187,7 +187,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
       <h3>撰写中 · IEEE RA-L / ICRA 2027</h3>
       <ul>
         <li><strong>Certified Safe Go-Around for UAV Navigation in Dynamic Crowds</strong></li>
-        <li><strong>Ye, B.</strong>, & Boyle, D. — 第一作者论文</li>
+        <li><strong>Ye, B.</strong>, & Boyle, D. — 第一作者，撰写中</li>
       </ul>
     </article>
 
@@ -203,7 +203,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
       <h3>Engineering Applications of AI · 2025</h3>
       <ul>
         <li><strong>A Lightweight Network for Category-Level Open-Vocabulary Object Pose Estimation with Enhanced Cross Implicit Space Transformation</strong></li>
-        <li>Hou, P., Zhang, Y., Zhou, W., <strong>Ye, B.</strong>, & Wu, Y. · Vol. 155, 110890</li>
+        <li>Hou, P., Zhang, Y., Zhou, W., <strong>Ye, B.</strong>, & Wu, Y. · Vol. 155, 110890 · <a href="https://doi.org/10.1016/j.engappai.2025.110890" target="_blank" rel="noopener">doi:10.1016/j.engappai.2025.110890</a></li>
       </ul>
     </article>
   </section>
@@ -212,10 +212,10 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
   <section class="grid-columns detail-grid" id="education">
     <div class="detail-column">
       <h2>{t('section.education')}</h2>
-      <h3>机器人，交互，软基础设施</h3>
+      <h3>机器人 · 交互 · 系统</h3>
 
       <p>
-        我目前的工作在工程和叙事系统之间转换，探索如何以清晰、情感距离和精确度设计工具——类似于编辑设计的逻辑。
+        我喜欢把工程问题做得清晰、克制、精确——像排好一份文档的版式那样。课程内外的项目横跨机器人、感知与计算设计。
       </p>
 
       <div class="education-timeline">
@@ -240,10 +240,10 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
 
     <div class="detail-column">
       <h2>{t('section.research')}</h2>
-      <h3>活文档</h3>
+      <h3>持续更新的档案</h3>
 
       <p>
-        我维护着一个小型的实验、图表、代码笔记、数据集运行和推测性草图的档案——只要有值得记录的结果就会更新。
+        我维护着一份小小的档案：实验记录、图表、代码笔记和数据集的运行结果，遇到值得记下的东西就会更新。
       </p>
 
       <ul class="detail-list">
@@ -253,15 +253,15 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
         </li>
         <li>
           <span class="list-icon">🧠</span>
-          视觉-语言-动作策略与开放词汇物体推理
+          视觉-语言-动作（VLA）策略与开放词汇物体推理
         </li>
         <li>
           <span class="list-icon">👁️</span>
-          开放词汇感知与 6D 姿态估计
+          开放词汇感知与 6D 位姿估计
         </li>
         <li>
           <span class="list-icon">🛰️</span>
-          多传感器感知：RGB-D、立体视觉与深度感知安全层
+          多传感器感知：RGB-D、双目立体视觉与深度感知安全层
         </li>
       </ul>
     </div>
@@ -277,10 +277,10 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
   
   <section class="grid-columns info-aside">
     <article class="info-card">
-      <h3>乐队与制作</h3>
+      <h3>乐队与创作</h3>
       <ul>
-        <li>中国摇滚乐队和 JPOP 乐队贝斯手</li>
-        <li>创作歌曲和贝斯线，演出经验 10+</li>
+        <li>在一支中文摇滚乐队和一支 J-POP 乐队担任贝斯手</li>
+        <li>写歌、编贝斯线，演出十余场</li>
       </ul>
     </article>
 

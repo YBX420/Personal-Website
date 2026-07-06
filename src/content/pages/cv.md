@@ -19,7 +19,7 @@ Design Engineering student at Imperial College London's Dyson School, working ac
 
 - **Ye, B.**, & Boyle, D. *Certified Safe Go-Around for UAV Navigation in Dynamic Crowds.* First-author manuscript in preparation; target venue: IEEE RA-L / ICRA 2027.
 - Hou, P., Zhang, Y., **Ye, B.**, & Wu, Y. (2026). *Bridging the Depth Gap: Adaptive Scene-Instance Alignment for Training-Free Depth Refinement in Robotic Manipulation Scenes.* IEEE Robotics and Automation Letters, vol. 11, no. 5, pp. 5454–5461. [doi:10.1109/LRA.2026.3673899](https://doi.org/10.1109/LRA.2026.3673899)
-- Hou, P., Zhang, Y., Zhou, W., **Ye, B.**, & Wu, Y. (2025). *A lightweight network for category-level open-vocabulary object pose estimation with enhanced cross implicit space transformation.* Engineering Applications of Artificial Intelligence, Vol. 155, 110890.
+- Hou, P., Zhang, Y., Zhou, W., **Ye, B.**, & Wu, Y. (2025). *A lightweight network for category-level open-vocabulary object pose estimation with enhanced cross implicit space transformation.* Engineering Applications of Artificial Intelligence, Vol. 155, 110890. [doi:10.1016/j.engappai.2025.110890](https://doi.org/10.1016/j.engappai.2025.110890)
 
 ### Research Experience
 

@@ -94,11 +94,6 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
             </svg>
           </button>
           
-          <div class="lang-toggle" role="group" aria-label="Select language">
-            <a href="/zh" class:list={['lang-btn', { 'is-active': lang === 'zh' }]}>中</a>
-            <a href="/" class:list={['lang-btn', { 'is-active': lang === 'en' }]}>EN</a>
-          </div>
-          
         </div>
       </div>
     </header>
@@ -121,10 +116,6 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
         {globalNavItems.map((item) => (
           <a href={item.href}>{item.label}</a>
         ))}
-        <div class="mobile-lang-toggle">
-           <a href="/zh" class:list={['lang-btn', { 'is-active': lang === 'zh' }]}>中文</a>
-           <a href="/" class:list={['lang-btn', { 'is-active': lang === 'en' }]}>English</a>
-        </div>
       </div>
     </nav>
     
@@ -240,7 +231,8 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
             'translate3d(' + cursorX + 'px, ' + cursorY + 'px, 0) translate(-50%, -50%)';
         }
 
-        // Smooth follow with magnetic snap; stops itself once settled
+        // Magnetic smoothing runs only while hovering an interactive element;
+        // everywhere else the dot tracks the mouse 1:1 with no lag.
         function updateCursor() {
           let targetX = mouseX;
           let targetY = mouseY;
@@ -258,11 +250,14 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
             }
           }
 
-          cursorX += (targetX - cursorX) * 0.12;
-          cursorY += (targetY - cursorY) * 0.12;
+          cursorX += (targetX - cursorX) * 0.35;
+          cursorY += (targetY - cursorY) * 0.35;
           renderCursor();
 
-          if (!currentTarget && Math.hypot(targetX - cursorX, targetY - cursorY) < 0.1) {
+          if (Math.hypot(targetX - cursorX, targetY - cursorY) < 0.1) {
+            cursorX = targetX;
+            cursorY = targetY;
+            renderCursor();
             rafId = null; // settled — pause until the next mouse event
             return;
           }
@@ -278,13 +273,22 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
           mouseY = e.clientY;
 
           if (isFirstMove) {
-            cursorX = mouseX;
-            cursorY = mouseY;
             isFirstMove = false;
-            renderCursor();
             cursor.style.opacity = '1';
           }
-          wakeCursor();
+
+          if (currentTarget) {
+            wakeCursor(); // magnetic smoothing near interactive elements
+          } else {
+            // 1:1 tracking — no smoothing lag
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            cursorX = mouseX;
+            cursorY = mouseY;
+            renderCursor();
+          }
         }, { passive: true });
 
         document.addEventListener('mouseleave', () => {
