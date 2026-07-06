@@ -112,37 +112,55 @@ body {
   }
 }
 
+/* design.google-style cursor: a white circle inverted against the page
+   via exclusion blending. Position is set directly from mousemove — no
+   top/left transition in the base state, so tracking is 1:1. The eased
+   "magnetic" drift only kicks in while hovering (.hover) and when
+   releasing a target (.leaving), driven purely by CSS transitions. */
 #custom-cursor {
   position: fixed;
   left: 0;
-  top: 0;
-  width: 16px;
-  height: 16px;
+  top: -100px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: #fff;
+  border: 1px solid var(--color-text);
   pointer-events: none;
   z-index: 10000;
-  transform: translate(-50%, -50%);
-  will-change: transform;
+  transform: translate3d(-50%, -50%, 0);
   transition:
-    width var(--duration-fast) var(--ease-out),
-    height var(--duration-fast) var(--ease-out),
-    background var(--duration-fast) var(--ease-out),
-    opacity var(--duration-fast) var(--ease-out);
-  mix-blend-mode: difference;
+    width 0.1s ease-in,
+    height 0.1s ease-in,
+    opacity 0.1s ease-in;
+  mix-blend-mode: exclusion;
   opacity: 0;
 }
 
 #custom-cursor.hover {
-  width: 48px;
-  height: 48px;
-  background: #fff;
+  width: 40px;
+  height: 40px;
+  border-color: transparent;
+  transition:
+    top 0.2s cubic-bezier(0, 0.1, 0.1, 1),
+    left 0.25s cubic-bezier(0, 0.1, 0.1, 1),
+    width 0.1s ease-in-out,
+    height 0.2s ease-in-out,
+    opacity 0.2s ease-out;
+}
+
+#custom-cursor.leaving {
+  transition:
+    top 0.5s cubic-bezier(0, 1, 0.1, 1),
+    left 0.35s cubic-bezier(0, 1, 0.1, 1),
+    width 0.1s ease-out,
+    height 0.2s ease-out,
+    opacity 0.15s ease-out;
 }
 
 #custom-cursor.click {
-  width: 12px;
-  height: 12px;
-  opacity: 0.6;
+  width: 18px;
+  height: 18px;
 }
 
 /* ============================================
@@ -1338,7 +1356,7 @@ select,
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
+  animation: fadeInUp 350ms var(--ease-out) forwards;
   opacity: 0;
 }
 
@@ -1348,11 +1366,11 @@ select,
 }
 
 /* Staggered animation delays */
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }
-.stagger-5 { animation-delay: 0.5s; }
+.stagger-1 { animation-delay: 0.06s; }
+.stagger-2 { animation-delay: 0.12s; }
+.stagger-3 { animation-delay: 0.18s; }
+.stagger-4 { animation-delay: 0.24s; }
+.stagger-5 { animation-delay: 0.3s; }
 
 /* ============================================
    SCROLLBAR STYLING

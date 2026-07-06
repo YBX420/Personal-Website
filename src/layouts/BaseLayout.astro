@@ -218,76 +218,21 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
       const cursor = document.getElementById('custom-cursor');
 
       if (cursorEnabled && cursor) {
+        // design.google-style: JS only writes the raw position; all easing
+        // lives in CSS. Base state has no top/left transition (1:1, zero
+        // lag); .hover / .leaving switch on the eased magnetic drift.
         const hoverSelector =
           'a, button, [role="button"], input, textarea, select, .project-feature, .project-card, .info-card';
-        let mouseX = 0, mouseY = 0;
-        let cursorX = 0, cursorY = 0;
-        let currentTarget = null;
         let isFirstMove = true;
-        let rafId = null;
-
-        function renderCursor() {
-          cursor.style.transform =
-            'translate3d(' + cursorX + 'px, ' + cursorY + 'px, 0) translate(-50%, -50%)';
-        }
-
-        // Magnetic smoothing runs only while hovering an interactive element;
-        // everywhere else the dot tracks the mouse 1:1 with no lag.
-        function updateCursor() {
-          let targetX = mouseX;
-          let targetY = mouseY;
-
-          if (currentTarget) {
-            const rect = currentTarget.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            const distance = Math.hypot(mouseX - centerX, mouseY - centerY);
-
-            if (distance < 100) {
-              const pull = Math.max(0, 1 - distance / 100) * 0.3;
-              targetX = mouseX + (centerX - mouseX) * pull;
-              targetY = mouseY + (centerY - mouseY) * pull;
-            }
-          }
-
-          cursorX += (targetX - cursorX) * 0.35;
-          cursorY += (targetY - cursorY) * 0.35;
-          renderCursor();
-
-          if (Math.hypot(targetX - cursorX, targetY - cursorY) < 0.1) {
-            cursorX = targetX;
-            cursorY = targetY;
-            renderCursor();
-            rafId = null; // settled — pause until the next mouse event
-            return;
-          }
-          rafId = requestAnimationFrame(updateCursor);
-        }
-
-        function wakeCursor() {
-          if (rafId === null) rafId = requestAnimationFrame(updateCursor);
-        }
+        let leaveTimer = null;
 
         document.addEventListener('mousemove', (e) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
 
           if (isFirstMove) {
             isFirstMove = false;
             cursor.style.opacity = '1';
-          }
-
-          if (currentTarget) {
-            wakeCursor(); // magnetic smoothing near interactive elements
-          } else {
-            // 1:1 tracking — no smoothing lag
-            if (rafId !== null) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            }
-            cursorX = mouseX;
-            cursorY = mouseY;
-            renderCursor();
           }
         }, { passive: true });
 
@@ -301,9 +246,15 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
         // Hover detection via delegation — also covers elements added later
         document.addEventListener('mouseover', (e) => {
           const target = e.target.closest(hoverSelector);
-          currentTarget = target;
-          cursor.classList.toggle('hover', !!target);
-          if (target) wakeCursor();
+          if (target) {
+            clearTimeout(leaveTimer);
+            cursor.classList.remove('leaving');
+            cursor.classList.add('hover');
+          } else if (cursor.classList.contains('hover')) {
+            cursor.classList.remove('hover');
+            cursor.classList.add('leaving');
+            leaveTimer = setTimeout(() => cursor.classList.remove('leaving'), 500);
+          }
         });
 
         // Click feedback
