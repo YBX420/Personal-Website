@@ -47,7 +47,7 @@ import ImageFrame from '../components/ImageFrame.astro';
             </span>
             <span class="contact-text">
               <span class="contact-label">Email</span>
-              <span class="contact-value">hello@boxuanye.com</span>
+              <span class="contact-value">yeboxuan@gmail.com</span>
             </span>
           </a>
           
@@ -59,7 +59,7 @@ import ImageFrame from '../components/ImageFrame.astro';
             </span>
             <span class="contact-text">
               <span class="contact-label">GitHub</span>
-              <span class="contact-value">@boxuanye</span>
+              <span class="contact-value">@YBX420</span>
             </span>
           </a>
           
@@ -69,7 +69,7 @@ import ImageFrame from '../components/ImageFrame.astro';
     
     <div class="about-portrait">
       <ImageFrame
-        src="/images/selfie.png"
+        src="/images/selfie.jpg"
         alt="Portrait of Boxuan Ye"
         grain={true}
       />
@@ -134,17 +134,48 @@ import ImageFrame from '../components/ImageFrame.astro';
 
     <div class="timeline">
 
+      <!-- UAV Certified Safety Research -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2026 · Apr — Present</span>
+          <h3>Individual Researcher — Certified Safe UAV Navigation</h3>
+          <p class="timeline-org">Systems and Algorithms Laboratory · Imperial College London · Supervised by Dr David Boyle</p>
+          <p class="timeline-desc">
+            Building a certified safety layer that lets a quadrotor fly the fastest safe go-around near
+            moving pedestrians: Kalman-predicted obstacle trajectories, an EGO-Planner backbone, and a
+            Bernstein / de Casteljau continuous-time collision certificate. Zero collisions across 304
+            certified flights on a 38-scenario MetaUrban benchmark; first-author manuscript in preparation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Teaching Assistant -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2026 · Apr — Jun</span>
+          <h3>Undergraduate Teaching Assistant, Electronics 1</h3>
+          <p class="timeline-org">Imperial College London</p>
+          <p class="timeline-desc">
+            Ran first-year lab sessions, helped students debug analogue and digital circuits, and marked
+            lab work with individual feedback.
+          </p>
+        </div>
+      </div>
+
       <!-- Midea / Humanoid Teleoperation -->
       <div class="timeline-item">
         <div class="timeline-marker"></div>
         <div class="timeline-content">
           <span class="timeline-date">2025 · Jul — Oct</span>
-          <h3>Humanoid Robotics Intern</h3>
-          <p class="timeline-org">Midea Central Research Centre · High-end Heavy-load Robot Lab</p>
+          <h3>Research Assistant — Humanoid Robotics</h3>
+          <p class="timeline-org">Central Research Institute · Midea Group · Foshan, China</p>
           <p class="timeline-desc">
             Built a Vision Pro–based mixed-reality teleoperation system and an open-vocabulary 6D pose
-            estimation pipeline. Contributed to dataset generation in Blender and implemented Pi0.5
-            Vision-Language-Action behaviours for tasks such as pouring and fruit picking.
+            estimation pipeline (GroundingDINO, SAM-HQ, DINOv3, FoundationPose). Generated synthetic
+            training data in Blender and deployed the π0.5 Vision-Language-Action policy for tasks such
+            as pouring water and picking fruit.
           </p>
         </div>
       </div>

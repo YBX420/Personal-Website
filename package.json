@@ -13,6 +13,8 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.0.13",
     "astro": "^4.16.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.53.0"
   }
 }
-

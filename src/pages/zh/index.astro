@@ -31,7 +31,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
           {t('hero.subtitle')}
         </p>
         <p class="hero-description animate-fade-in-up stagger-2">
-          我致力于机器人技术、交互设计和计算系统的融合领域——构建兼具技术精度与编辑设计般清晰冷静的工具。我的实践涵盖遥操作、单样本 6D 姿态估计、儿童交互产品，以及对未来农业和软基础设施的推测性研究。
+          我的工作横跨机器人、计算机视觉与具身智能——将基于学习的感知与可验证的安全规划相结合。当前研究方向是动态人群中无人机导航的可认证安全层；此前的工作涵盖混合现实遥操作、开放词汇 6D 姿态估计，以及面向人形机器人操作的视觉-语言-动作策略。
         </p>
         <div class="hero-actions animate-fade-in-up stagger-3">
           <a href="#projects" class="btn btn-primary">
@@ -70,8 +70,8 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
           </dl>
         </div>
         <p class="meta-note">
-          目前就读于<strong>帝国理工学院戴森设计工程学院</strong>。
-          专注于研究机器人技术、计算机视觉和叙事系统如何支持人类的日常行为。
+          目前就读于<strong>帝国理工学院戴森设计工程学院</strong>，
+          并在系统与算法实验室（Systems and Algorithms Laboratory）从事无人机可认证安全导航研究。
         </p>
       </aside>
     </div>
@@ -83,22 +83,21 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
       <h2>{t('section.working_experiences')}</h2>
       <h3>机器人 · AI · 设计工程</h3>
       <p>
-          我的工作处于机器人操控、感知和交互设计的交叉点。我构建能够理解物体、响应人类动作并具有易读性的系统。我的大部分实践融合了 RGB-D 感知、嵌入式硬件、制造工具和行为驱动的界面。
-          项目范围从遥操作流程和开放词汇 6D 姿态估计，到儿童交互设备和用于日常环境的柔软、安静的工具。
+          我的工作处于机器人导航、操作与感知的交叉点。我构建的系统能够理解物体、预测人类运动，并对自身行为提供可验证的保证。近期工作包括：在帝国理工（导师 Dr David Boyle）研究四旋翼靠近行人飞行时的可认证安全层；在美的集团从事人形机器人遥操作与视觉-语言-动作策略部署；在库卡机器人（KUKA）从事具身智能研究。
       </p>
 
       <ul class="detail-list">
         <li>
+          <span class="list-icon">🛸</span>
+          动态人群中无人机的可认证安全绕行导航
+        </li>
+        <li>
           <span class="list-icon">🤖</span>
-            人形机器人的混合现实遥操作
+          混合现实遥操作与 π0.5 VLA 策略部署（人形机器人）
         </li>
         <li>
           <span class="list-icon">👁️</span>
-          开放词汇单样本 6D 姿态估计流程
-        </li>
-        <li>
-          <span class="list-icon">🎨</span>
-          面向 0–6 岁儿童的可教学交互设备
+          开放词汇 6D 姿态估计流程
         </li>
       </ul>
     </div>
@@ -117,13 +116,15 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
       
       <div class="skills-grid">
         <div class="skill-tag">Python</div>
-        <div class="skill-tag">ROS</div>
-        <div class="skill-tag">OpenCV</div>
+        <div class="skill-tag">C++</div>
         <div class="skill-tag">PyTorch</div>
+        <div class="skill-tag">OpenCV</div>
+        <div class="skill-tag">Open3D</div>
+        <div class="skill-tag">ROS / ROS2</div>
+        <div class="skill-tag">MuJoCo</div>
+        <div class="skill-tag">Isaac Gym</div>
         <div class="skill-tag">Blender</div>
-        <div class="skill-tag">Arduino</div>
-        <div class="skill-tag">Figma</div>
-        <div class="skill-tag">React</div>
+        <div class="skill-tag">Fusion 360</div>
       </div>
     </div>
   </section>
@@ -138,7 +139,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
 
   <section class="project-showcase">
     {featuredProjects.map((project, index) => (
-      <a href={`/zh/work/${project.slug}`} class="project-feature" style={`--delay: ${index * 0.1}s`}>
+      <a href={`/work/${project.slug}`} class="project-feature" style={`--delay: ${index * 0.1}s`}>
         <figure class="project-feature__media">
           <img 
             src={project.hero || project.cover} 
@@ -163,7 +164,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
     ))}
     
     <div class="view-all-wrapper">
-      <a href="/zh/work" class="btn btn-secondary">
+      <a href="/work" class="btn btn-secondary">
         查看所有项目
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -171,6 +172,40 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
         </svg>
       </a>
     </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="grid-columns" id="publications">
+    <div class="page-title">
+      <h2>论文发表</h2>
+      <h3>已发表与撰写中</h3>
+    </div>
+  </section>
+
+  <section class="grid-columns info-aside">
+    <article class="info-card">
+      <h3>撰写中 · IEEE RA-L / ICRA 2027</h3>
+      <ul>
+        <li><strong>Certified Safe Go-Around for UAV Navigation in Dynamic Crowds</strong></li>
+        <li><strong>Ye, B.</strong>, & Boyle, D. — 第一作者论文</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>IEEE Robotics and Automation Letters · 2026</h3>
+      <ul>
+        <li><strong>Bridging the Depth Gap: Adaptive Scene-Instance Alignment for Training-Free Depth Refinement in Robotic Manipulation Scenes</strong></li>
+        <li>Hou, P., Zhang, Y., <strong>Ye, B.</strong>, & Wu, Y. · <a href="https://doi.org/10.1109/LRA.2026.3673899" target="_blank" rel="noopener">doi:10.1109/LRA.2026.3673899</a></li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>Engineering Applications of AI · 2025</h3>
+      <ul>
+        <li><strong>A Lightweight Network for Category-Level Open-Vocabulary Object Pose Estimation with Enhanced Cross Implicit Space Transformation</strong></li>
+        <li>Hou, P., Zhang, Y., Zhou, W., <strong>Ye, B.</strong>, & Wu, Y. · Vol. 155, 110890</li>
+      </ul>
+    </article>
   </section>
 
   <!-- EDUCATION -->
@@ -187,8 +222,8 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <span class="timeline-date">2023 - 至今</span>
-            <h4>设计工程硕士 (MEng)</h4>
+            <span class="timeline-date">2023 - 2027</span>
+            <h4>设计工程硕士 (MEng) · 一等学位（预期）</h4>
             <p>帝国理工学院 · 戴森设计工程学院</p>
           </div>
         </div>
@@ -213,20 +248,20 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
 
       <ul class="detail-list">
         <li>
-          <span class="list-icon">🦿</span>
-          人到机器人的运动转换与遥操作系统
+          <span class="list-icon">🛸</span>
+          动态人群环境中空中机器人的可认证运动规划
         </li>
         <li>
           <span class="list-icon">🧠</span>
-          视觉-语言-行动流程与开放词汇物体推理
+          视觉-语言-动作策略与开放词汇物体推理
         </li>
         <li>
-          <span class="list-icon">🔌</span>
-          机器人操作平台的软硬件集成
+          <span class="list-icon">👁️</span>
+          开放词汇感知与 6D 姿态估计
         </li>
         <li>
           <span class="list-icon">🛰️</span>
-          多传感器感知：RGB-D、IMU、立体视觉和深度安全层
+          多传感器感知：RGB-D、立体视觉与深度感知安全层
         </li>
       </ul>
     </div>
@@ -503,4 +538,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
     }
   }
 </style>
+
+
+
 

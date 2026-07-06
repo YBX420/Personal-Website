@@ -90,15 +90,32 @@ body {
   color: var(--color-text);
   background: var(--color-background);
   min-height: 100vh;
-  cursor: none;
 }
 
 /* ============================================
    CUSTOM CURSOR
    ============================================ */
 
+/* Hide the native cursor only where the custom cursor actually runs:
+   fine pointers with motion allowed. Touch devices and reduced-motion
+   users keep the native cursor. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"],
+  .project-feature {
+    cursor: none;
+  }
+}
+
 #custom-cursor {
   position: fixed;
+  left: 0;
+  top: 0;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -106,7 +123,8 @@ body {
   pointer-events: none;
   z-index: 10000;
   transform: translate(-50%, -50%);
-  transition: 
+  will-change: transform;
+  transition:
     width var(--duration-fast) var(--ease-out),
     height var(--duration-fast) var(--ease-out),
     background var(--duration-fast) var(--ease-out),
@@ -166,7 +184,6 @@ p {
 a {
   color: inherit;
   text-decoration: none;
-  cursor: none;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
@@ -186,7 +203,6 @@ input,
 textarea,
 select,
 [role="button"] {
-  cursor: none;
   font-family: inherit;
 }
 
@@ -534,10 +550,9 @@ select,
   background: var(--color-surface);
   position: relative;
   overflow: hidden;
-  transition: 
+  transition:
     transform var(--duration-normal) var(--ease-out),
     box-shadow var(--duration-normal) var(--ease-out);
-  cursor: none;
 }
 
 .project-feature:hover {
@@ -1374,4 +1389,22 @@ select,
 ::selection {
   background: rgba(26, 115, 232, 0.2);
   color: var(--color-text);
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

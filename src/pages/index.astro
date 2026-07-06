@@ -25,10 +25,10 @@ const featuredProjects = projects.slice(0, 3);
           You can also call me Stephen if you wish
         </p>
         <p class="hero-description animate-fade-in-up stagger-2">
-          I work across robotics, interaction design and computational systems—building tools that
-          combine technical precision with the calm clarity of editorial design. My practice moves
-          between teleoperation, one-shot 6D pose estimation, children's interaction products, and
-          speculative research into future agriculture and soft infrastructures.
+          I work across robotics, computer vision and embodied AI—bridging learning-based perception
+          with verifiable, safe planning. My current research builds certified safety layers for UAV
+          navigation in dynamic crowds; past work spans mixed-reality teleoperation, open-vocabulary
+          6D pose estimation, and vision–language–action policies for humanoid manipulation.
         </p>
         <div class="hero-actions animate-fade-in-up stagger-3">
           <a href="#projects" class="btn btn-primary">
@@ -67,8 +67,8 @@ const featuredProjects = projects.slice(0, 3);
           </dl>
         </div>
         <p class="meta-note">
-          Currently studying at <strong>Dyson School of Design Engineering</strong>, Imperial College London. 
-          Focused on how robotics, computer vision, and narrative systems can support everyday behaviour.
+          Currently studying at the <strong>Dyson School of Design Engineering</strong>, Imperial College London,
+          and researching certified safe navigation for aerial robots at the Systems and Algorithms Laboratory.
         </p>
       </aside>
     </div>
@@ -80,22 +80,21 @@ const featuredProjects = projects.slice(0, 3);
       <h2>Working Experiences</h2>
       <h3>Robotics · AI · Design Engineering</h3>
       <p>
-          My work sits at the intersection of robotic manipulation, perception, and interaction design. I build systems that understand objects, respond to human motion, and behave with a sense of legibility. Much of my practice blends RGB-D sensing, embedded hardware, fabrication tools, and behaviour-driven interfaces.
-          Projects range from teleoperation pipelines and open-vocabulary 6D pose estimation to children’s interaction devices and soft, quiet tools for everyday environments.
+          My work sits at the intersection of robot navigation, manipulation, and perception. I build systems that understand objects, predict human motion, and come with guarantees about how they behave. Recent work spans a certified safety layer for quadrotors flying near pedestrians (Imperial, with Dr David Boyle), humanoid teleoperation and vision–language–action deployment at Midea Group, and embodied-intelligence research at KUKA Robotics.
       </p>
 
       <ul class="detail-list">
         <li>
+          <span class="list-icon">🛸</span>
+          Certified safe go-around navigation for UAVs in dynamic crowds
+        </li>
+        <li>
           <span class="list-icon">🤖</span>
-            Mixed-reality teleoperation for humanoid robots.
+          Mixed-reality teleoperation & π0.5 VLA policies for humanoid robots
         </li>
         <li>
           <span class="list-icon">👁️</span>
-          Open-vocabulary one-shot 6D pose pipelines
-        </li>
-        <li>
-          <span class="list-icon">🎨</span>
-          Teachable interaction devices for 0–6 year-olds
+          Open-vocabulary 6D pose estimation pipelines
         </li>
       </ul>
     </div>
@@ -113,13 +112,15 @@ const featuredProjects = projects.slice(0, 3);
       
       <div class="skills-grid">
         <div class="skill-tag">Python</div>
-        <div class="skill-tag">ROS</div>
-        <div class="skill-tag">OpenCV</div>
+        <div class="skill-tag">C++</div>
         <div class="skill-tag">PyTorch</div>
+        <div class="skill-tag">OpenCV</div>
+        <div class="skill-tag">Open3D</div>
+        <div class="skill-tag">ROS / ROS2</div>
+        <div class="skill-tag">MuJoCo</div>
+        <div class="skill-tag">Isaac Gym</div>
         <div class="skill-tag">Blender</div>
-        <div class="skill-tag">Arduino</div>
-        <div class="skill-tag">Figma</div>
-        <div class="skill-tag">React</div>
+        <div class="skill-tag">Fusion 360</div>
       </div>
     </div>
   </section>
@@ -169,6 +170,40 @@ const featuredProjects = projects.slice(0, 3);
     </div>
   </section>
 
+  <!-- PUBLICATIONS -->
+  <section class="grid-columns" id="publications">
+    <div class="page-title">
+      <h2>Publications</h2>
+      <h3>Peer-reviewed & in preparation</h3>
+    </div>
+  </section>
+
+  <section class="grid-columns info-aside">
+    <article class="info-card">
+      <h3>In preparation · IEEE RA-L / ICRA 2027</h3>
+      <ul>
+        <li><strong>Certified Safe Go-Around for UAV Navigation in Dynamic Crowds</strong></li>
+        <li><strong>Ye, B.</strong>, & Boyle, D. — first-author manuscript</li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>IEEE Robotics and Automation Letters · 2026</h3>
+      <ul>
+        <li><strong>Bridging the Depth Gap: Adaptive Scene-Instance Alignment for Training-Free Depth Refinement in Robotic Manipulation Scenes</strong></li>
+        <li>Hou, P., Zhang, Y., <strong>Ye, B.</strong>, & Wu, Y. · <a href="https://doi.org/10.1109/LRA.2026.3673899" target="_blank" rel="noopener">doi:10.1109/LRA.2026.3673899</a></li>
+      </ul>
+    </article>
+
+    <article class="info-card">
+      <h3>Engineering Applications of AI · 2025</h3>
+      <ul>
+        <li><strong>A Lightweight Network for Category-Level Open-Vocabulary Object Pose Estimation with Enhanced Cross Implicit Space Transformation</strong></li>
+        <li>Hou, P., Zhang, Y., Zhou, W., <strong>Ye, B.</strong>, & Wu, Y. · Vol. 155, 110890</li>
+      </ul>
+    </article>
+  </section>
+
   <!-- EDUCATION -->
   <section class="grid-columns detail-grid" id="education">
     <div class="detail-column">
@@ -185,8 +220,8 @@ const featuredProjects = projects.slice(0, 3);
         <div class="timeline-item">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
-            <span class="timeline-date">2023 - Present</span>
-            <h4>MEng Design Engineering</h4>
+            <span class="timeline-date">2023 - 2027</span>
+            <h4>MEng Design Engineering · First Class (Expected)</h4>
             <p>Imperial College London · Dyson School of Design Engineering</p>
           </div>
         </div>
@@ -212,20 +247,20 @@ const featuredProjects = projects.slice(0, 3);
 
       <ul class="detail-list">
         <li>
-          <span class="list-icon">🦿</span>
-          Human-to-robot motion translation & teleoperation systems
+          <span class="list-icon">🛸</span>
+          Certified motion planning for aerial robots in dynamic human environments
         </li>
         <li>
           <span class="list-icon">🧠</span>
-          Vision-language-action pipelines & open-vocabulary object reasoning
+          Vision–language–action policies & open-vocabulary object reasoning
         </li>
         <li>
-          <span class="list-icon">🔌</span>
-          Hardware-software integration for robotic manipulation platforms
+          <span class="list-icon">👁️</span>
+          Open-vocabulary perception & 6D pose estimation
         </li>
         <li>
           <span class="list-icon">🛰️</span>
-          Multi-sensor perception: RGB-D, IMU, stereo, and depth-aware safety layers
+          Multi-sensor perception: RGB-D, stereo, and depth-aware safety layers
         </li>
       </ul>
     </div>

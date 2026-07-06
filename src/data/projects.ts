@@ -29,9 +29,9 @@ export const projects: Project[] = [
     category: 'Robotics', 
     year: '2025',
     cover:
-      '/images/Teleop/cover.png',
+      '/images/Teleop/cover.jpg',
     hero:
-      '/images/Teleop/cover.png',
+      '/images/Teleop/cover.jpg',
     excerpt:
       'Apple Vision Pro-driven control system translating human gesture into humanoid behavior. Real-time inverse kinematics, depth-based collision avoidance, and haptic feedback loops for intuitive robot manipulation.',
     tools: [ 'Inverse Kinematics', 'Apple Vision Pro SDK', 'Real-time Collision Avoidance', 'Haptic Feedback'],
@@ -65,9 +65,9 @@ export const projects: Project[] = [
     category: 'Computer Vision',
     year: '2025',
     cover:
-      '/images/6dpose/6Dposeestimate.png',
+      '/images/6dpose/6Dposeestimate.jpg',
     hero:
-      '/images/6dpose/6Dposeestimate.png',
+      '/images/6dpose/6Dposeestimate.jpg',
     excerpt:
       'Open-vocabulary object understanding from a single demonstration. Synthetic dataset generation in Blender, real-time tracking refinement via Kalman filters, enabling robots to manipulate novel objects without retraining.',
     tools: ['PyTorch', 'Blender', 'Computer Vision', 'ROS', 'Deep Learning'],
@@ -133,14 +133,14 @@ export const projects: Project[] = [
     pdf: '/projects/naturekit.pdf',
   },
   {
-    slug: 'Human Centered Design Engineering',
+    slug: 'pourfect',
     title: 'Pourfect',
     category: 'Product Design',
     year: '2024',
     cover:
-      '/images/hcde/cover.png',
+      '/images/hcde/cover.jpg',
     hero:
-      '/images/hcde/cover.png',
+      '/images/hcde/cover.jpg',
     excerpt:
       'A human-centered design engineering project that explores the use of technology to support everyday elderly behaviour. The project is a collaboration with a group of elderly to design a product that helps them develop healthy cooking habits.',
     tools: ['Arduino', 'CAD', 'Python', 'SSL', 'Web Development'],

@@ -1,40 +1,50 @@
 ---
 import Navigation from '../components/Navigation.astro';
+import { useTranslations } from '../i18n/utils';
 import '../styles/global.css';
 
 const siteName = 'Boxuan Ye';
 const {
   title = 'Home',
-  description = 'Robotics and design engineering, building tools that combine technical precision with calm clarity.'
+  description = 'Robotics and design engineering, building tools that combine technical precision with calm clarity.',
+  lang = 'en'
 } = Astro.props;
 const pageTitle = title ? `${title} · ${siteName}` : siteName;
 
+const t = useTranslations(lang);
+
 // Determine if we're on the home page
 const currentPath = Astro.url.pathname;
-const isHomePage = currentPath === '/' || currentPath === '';
+// Check for both English home (/) and Chinese home (/zh or /zh/)
+const isHomePage = currentPath === '/' || currentPath === '/zh' || currentPath === '/zh/';
 
 // Navigation items - different for home page (anchors) vs other pages
+// For Home Page Anchors, we use the translated labels
 const homeNavItems = [
-  { href: '#info', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#education', label: 'Education' },
-  { href: '#music', label: 'Music' },
+  { href: '#info', label: lang === 'zh' ? '简介' : 'About' },
+  { href: '#experience', label: lang === 'zh' ? '经历' : 'Experience' },
+  { href: '#projects', label: lang === 'zh' ? '项目' : 'Projects' },
+  { href: '#publications', label: lang === 'zh' ? '论文' : 'Publications' },
+  { href: '#education', label: lang === 'zh' ? '教育' : 'Education' },
+  { href: '#music', label: lang === 'zh' ? '生活' : 'Music' },
 ];
 
+// For Global Nav Items, we map them based on language
+// Note: Currently pointing most links to English pages as Chinese subpages don't exist yet
+// except for Home.
 const globalNavItems = [
-  { href: '/', label: 'Home' },
-  { href: '/work', label: 'Work' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/resume', label: 'CV' },
-  { href: '/about', label: 'About' },
+  { href: lang === 'zh' ? '/zh' : '/', label: t('nav.home') },
+  { href: '/work', label: t('nav.work') },
+  { href: '/portfolio', label: t('nav.portfolio') },
+  { href: '/resume', label: t('nav.cv') },
+  { href: '/about', label: t('nav.about') },
 ];
 
 const navItems = isHomePage ? homeNavItems : globalNavItems;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,21 +57,22 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://images.unsplash.com" />
+    <meta property="og:image" content="https://yeboxuan.com/images/selfie.jpg" />
   </head>
   <body>
     <header class="global-bar" id="global-bar">
       <div class="global-bar__inner">
-        <a class="site-logo site-logo--bar" href="/" aria-label={siteName}>
+        <a class="site-logo site-logo--bar" href={lang === 'zh' ? '/zh' : '/'} aria-label={siteName}>
           <img src="/ye3d.svg" alt={`${siteName} logomark`} width="36" height="36" />
         </a>
         
         <nav class="global-bar__nav" aria-label="Main navigation">
           {navItems.map((item) => {
-            const isActive = !isHomePage && currentPath.startsWith(item.href) && item.href !== '/';
-            const isExactHome = !isHomePage && item.href === '/' && currentPath === '/';
+            // Updated logic to handle /zh path correctly
+            const isActive = !isHomePage && currentPath.startsWith(item.href) && item.href !== '/' && item.href !== '/zh';
+            // Handle exact home match for both languages
+            const isExactHome = !isHomePage && ((item.href === '/' && currentPath === '/') || (item.href === '/zh' && (currentPath === '/zh' || currentPath === '/zh/')));
+            
             return (
               <a 
                 href={item.href} 
@@ -84,16 +95,10 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
           </button>
           
           <div class="lang-toggle" role="group" aria-label="Select language">
-            <button type="button">中</button>
-            <button type="button" class="is-active">EN</button>
+            <a href="/zh" class:list={['lang-btn', { 'is-active': lang === 'zh' }]}>中</a>
+            <a href="/" class:list={['lang-btn', { 'is-active': lang === 'en' }]}>EN</a>
           </div>
           
-          <button type="button" class="global-bar__search" aria-label="Search">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
         </div>
       </div>
     </header>
@@ -102,7 +107,7 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
     <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
       <div class="mobile-nav__header">
-        <a class="site-logo" href="/" aria-label={siteName}>
+        <a class="site-logo" href={lang === 'zh' ? '/zh' : '/'} aria-label={siteName}>
           <img src="/ye3d.svg" alt={`${siteName} logomark`} width="36" height="36" />
         </a>
         <button type="button" class="mobile-nav__close" aria-label="Close menu">
@@ -116,6 +121,10 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
         {globalNavItems.map((item) => (
           <a href={item.href}>{item.label}</a>
         ))}
+        <div class="mobile-lang-toggle">
+           <a href="/zh" class:list={['lang-btn', { 'is-active': lang === 'zh' }]}>中文</a>
+           <a href="/" class:list={['lang-btn', { 'is-active': lang === 'en' }]}>English</a>
+        </div>
       </div>
     </nav>
     
@@ -124,7 +133,7 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
         <slot />
       </main>
       <footer class="site-footer">
-        <p>© {new Date().getFullYear()} {siteName}. Design Engineering at Imperial College London.</p>
+        <p>© {new Date().getFullYear()} {siteName}. {t('footer.copyright')}</p>
       </footer>
     </div>
     
@@ -169,18 +178,9 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
       // NAVBAR SCROLL EFFECT
       // ============================================
       const globalBar = document.getElementById('global-bar');
-      let lastScrollY = 0;
-      
+
       window.addEventListener('scroll', () => {
-        const currentScrollY = window.scrollY;
-        
-        if (currentScrollY > 10) {
-          globalBar.classList.add('scrolled');
-        } else {
-          globalBar.classList.remove('scrolled');
-        }
-        
-        lastScrollY = currentScrollY;
+        globalBar.classList.toggle('scrolled', window.scrollY > 10);
       }, { passive: true });
 
       // ============================================
@@ -218,93 +218,96 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
 
       // ============================================
       // CUSTOM CURSOR
+      // Only on fine pointers with motion allowed; the rAF loop pauses
+      // when the cursor has settled, so an idle page costs nothing.
       // ============================================
+      const cursorEnabled =
+        window.matchMedia('(pointer: fine)').matches &&
+        window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
       const cursor = document.getElementById('custom-cursor');
-      const interactiveElements = 'a, button, [role="button"], input, textarea, select';
-      let mouseX = 0, mouseY = 0;
-      let cursorX = 0, cursorY = 0;
-      let currentTarget = null;
-      let isVisible = false;
-      let isFirstMove = true;
 
-      document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        
-        // Fix: Jump to initial position on first move
-        if (isFirstMove) {
-          cursorX = mouseX;
-          cursorY = mouseY;
-          isFirstMove = false;
+      if (cursorEnabled && cursor) {
+        const hoverSelector =
+          'a, button, [role="button"], input, textarea, select, .project-feature, .project-card, .info-card';
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let currentTarget = null;
+        let isFirstMove = true;
+        let rafId = null;
+
+        function renderCursor() {
+          cursor.style.transform =
+            'translate3d(' + cursorX + 'px, ' + cursorY + 'px, 0) translate(-50%, -50%)';
         }
-        
-        if (!isVisible) {
-          isVisible = true;
-          cursor.style.opacity = '1';
-        }
-      });
 
-      document.addEventListener('mouseleave', () => {
-        isVisible = false;
-        cursor.style.opacity = '0';
-      });
+        // Smooth follow with magnetic snap; stops itself once settled
+        function updateCursor() {
+          let targetX = mouseX;
+          let targetY = mouseY;
 
-      // Hover detection
-      document.querySelectorAll(interactiveElements).forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          cursor.classList.add('hover');
-          currentTarget = el;
-        });
-        el.addEventListener('mouseleave', () => {
-          cursor.classList.remove('hover');
-          currentTarget = null;
-        });
-      });
+          if (currentTarget) {
+            const rect = currentTarget.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const distance = Math.hypot(mouseX - centerX, mouseY - centerY);
 
-      // Project feature hover
-      document.querySelectorAll('.project-feature, .project-card, .info-card').forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          cursor.classList.add('hover');
-          currentTarget = el;
-        });
-        el.addEventListener('mouseleave', () => {
-          cursor.classList.remove('hover');
-          currentTarget = null;
-        });
-      });
-
-      // Click detection
-      document.addEventListener('mousedown', () => cursor.classList.add('click'));
-      document.addEventListener('mouseup', () => cursor.classList.remove('click'));
-
-      // Smooth cursor follow with magnetic snap
-      function updateCursor() {
-        let targetX = mouseX;
-        let targetY = mouseY;
-
-        if (currentTarget) {
-          const rect = currentTarget.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          const distance = Math.hypot(mouseX - centerX, mouseY - centerY);
-          
-          if (distance < 100) {
-            const pull = Math.max(0, 1 - distance / 100) * 0.3;
-            targetX = mouseX + (centerX - mouseX) * pull;
-            targetY = mouseY + (centerY - mouseY) * pull;
+            if (distance < 100) {
+              const pull = Math.max(0, 1 - distance / 100) * 0.3;
+              targetX = mouseX + (centerX - mouseX) * pull;
+              targetY = mouseY + (centerY - mouseY) * pull;
+            }
           }
+
+          cursorX += (targetX - cursorX) * 0.12;
+          cursorY += (targetY - cursorY) * 0.12;
+          renderCursor();
+
+          if (!currentTarget && Math.hypot(targetX - cursorX, targetY - cursorY) < 0.1) {
+            rafId = null; // settled — pause until the next mouse event
+            return;
+          }
+          rafId = requestAnimationFrame(updateCursor);
         }
 
-        cursorX += (targetX - cursorX) * 0.12;
-        cursorY += (targetY - cursorY) * 0.12;
+        function wakeCursor() {
+          if (rafId === null) rafId = requestAnimationFrame(updateCursor);
+        }
 
-        cursor.style.left = cursorX + 'px';
-        cursor.style.top = cursorY + 'px';
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
 
-        requestAnimationFrame(updateCursor);
+          if (isFirstMove) {
+            cursorX = mouseX;
+            cursorY = mouseY;
+            isFirstMove = false;
+            renderCursor();
+            cursor.style.opacity = '1';
+          }
+          wakeCursor();
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursor.style.opacity = '0';
+        });
+        document.addEventListener('mouseenter', () => {
+          if (!isFirstMove) cursor.style.opacity = '1';
+        });
+
+        // Hover detection via delegation — also covers elements added later
+        document.addEventListener('mouseover', (e) => {
+          const target = e.target.closest(hoverSelector);
+          currentTarget = target;
+          cursor.classList.toggle('hover', !!target);
+          if (target) wakeCursor();
+        });
+
+        // Click feedback
+        document.addEventListener('mousedown', () => cursor.classList.add('click'));
+        document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+      } else if (cursor) {
+        cursor.remove();
       }
-
-      updateCursor();
 
       // ============================================
       // INTERSECTION OBSERVER FOR ANIMATIONS
@@ -332,6 +335,61 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
     </script>
     
     <style is:global>
+      /* Lang Toggle Styles */
+      .lang-toggle {
+        display: flex;
+        align-items: center;
+        background: var(--color-surface);
+        border-radius: var(--radius-full);
+        padding: 2px;
+        margin: 0 var(--space-2);
+      }
+
+      .lang-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 var(--space-3);
+        border-radius: var(--radius-full);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: all var(--duration-fast) var(--ease-out);
+        text-decoration: none;
+      }
+
+      .lang-btn:hover {
+        color: var(--color-text);
+      }
+
+      .lang-btn.is-active {
+        background: var(--color-surface-variant); /* Darker/different background for active */
+        color: var(--color-text);
+        box-shadow: var(--shadow-sm);
+      }
+      
+      .mobile-lang-toggle {
+        display: flex;
+        gap: var(--space-2);
+        padding: var(--space-4);
+        border-top: 1px solid var(--color-border-light);
+        margin-top: auto;
+      }
+      
+      .mobile-lang-toggle .lang-btn {
+        flex: 1;
+        background: var(--color-surface);
+      }
+      
+      .mobile-lang-toggle .lang-btn.is-active {
+        background: var(--color-primary);
+        color: white;
+      }
+
       /* Mobile Navigation Styles */
       .mobile-menu-btn {
         display: none;
@@ -409,18 +467,20 @@ const navItems = isHomePage ? homeNavItems : globalNavItems;
         flex-direction: column;
         padding: var(--space-4);
         gap: var(--space-1);
+        flex: 1;
       }
       
-      .mobile-nav__links a {
+      .mobile-nav__links a:not(.lang-btn) {
         padding: var(--space-4);
         font-size: 1.125rem;
         font-weight: 500;
         color: var(--color-text);
         border-radius: var(--radius-md);
         transition: background var(--duration-fast) var(--ease-out);
+        text-decoration: none;
       }
       
-      .mobile-nav__links a:hover {
+      .mobile-nav__links a:not(.lang-btn):hover {
         background: var(--color-surface);
       }
       
