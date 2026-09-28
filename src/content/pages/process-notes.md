@@ -1,25 +1,26 @@
 ---
 title: 'Research Notes'
-description: 'Working log for the certified safe UAV navigation project — methods, benchmarks, and open questions.'
-updated: 'Jul 2026'
+description: 'TRUCE navigation, wildfire forecasting, teleoperation and early connectome-inspired control research.'
+updated: 'Sep 2026'
 weight: 2
 ---
 
-### Current focus: certified safe go-around for UAVs
+### Quadrotor navigation: TRUCE
 
-- **Problem.** Planners like EGO-Planner fly fast but offer no guarantee near moving pedestrians; safety filters that only brake sacrifice progress. The goal is the fastest *safe* go-around, not the safest stop.
-- **Prediction.** Constant-acceleration Kalman filter over pedestrian tracks; prediction margins calibrated with conformal prediction, checked by age-conditional coverage diagnostics.
-- **Certification.** Bernstein / de Casteljau exact continuous-time collision certificate over the B-spline trajectory, using outward-rounded interval arithmetic so the check is sound by construction.
-- **Evaluation.** 38-scenario MetaUrban benchmark, 100-seed A/B runs under matched perception: zero collisions across 304 certified flights vs. 9.2% for native EGO-Planner, with a proven ≤5% collision-probability bound at a 4.6% cost in goal-reach rate.
+[TRUCE](/work/truce) combines persistent route guidance, recovery from measured vehicle state and predictive continuation checks. Polynomial references are checked using Bernstein bounds and subdivision, separately from predicted vehicle motion.
 
-### Tooling
+On 100 shared MetaUrban tasks under simulated quadrotor dynamics, TRUCE achieved 83% goal reaching with no recorded contacts; official ROS EGO v1 achieved 22%, and EGO v1 with Gatekeeper achieved 26%. A separate 240-run simulation study increased aggregate goal reaching from 104/120 to 118/120 and reduced recorded contacts from eight to zero, at increased computation and travel time. These observations do not establish real-world collision guarantees.
 
-- Simulation and benchmarks: MetaUrban, ROS, EGO-Planner (cubic B-splines).
-- Analysis: Python, NumPy, conformal-prediction utilities; plots and diagnostics generated from the same experiment logs as the paper figures.
-- Earlier pipelines that still inform this work: Blender synthetic-data generation with domain randomization (Midea), RL training in RoboCasa / Isaac Gym / MuJoCo (KUKA).
+The first-author manuscript with David Boyle has been submitted to ICRA 2027.
 
-### Questions in progress
+### Physics-constrained wildfire prediction
 
-- How tight can the certificate margins get before conservatism eats the go-around advantage?
-- Does age-conditional conformal calibration hold when pedestrian behaviour shifts between scenario families?
-- What is the cleanest way to expose a certified/uncertified decision to a human supervisor during teleoperation?
+At Texas A&M University, with Yiwei Lyu, I work on learned spread-rate corrections and differentiable anisotropic Eikonal propagation. Current work includes FireBench and WRF-SFIRE evaluation pipelines, fireline geometry and arrival-time comparisons, and investigation of intensity and uncertainty modelling. [Project](/work/wildfire-prediction)
+
+### Teleoperation and manipulation
+
+At Penn State's ARI Lab, with Junyi Geng, I configure operator viewpoints and camera views, and develop robotic-arm control and software simulations for teleoperation experiments. [Project](/work/uav-teleoperation)
+
+### Connectome-inspired control: early exploration
+
+MaleCNS v1.0 data have been verified. The next steps are circuit selection, controller and adapter design, simulator selection and matched baselines. Training has not started; cross-morphology transfer remains an objective to test. [Project](/work/connectome-flight)

@@ -1445,3 +1445,5 @@ select,
     transition-duration: 0.01ms !important;
   }
 }
+
+.project-status { display: block; color: var(--color-primary); font-size: .8rem; font-weight: 600; line-height: 1.5; margin: .5rem 0; }

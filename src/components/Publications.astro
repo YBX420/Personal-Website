@@ -1,0 +1,11 @@
+---
+import { publications } from '../data/publications';
+---
+<section class="grid-columns info-aside">
+  {publications.map(p => <article class="info-card">
+    <h3>{p.venue}</h3>
+    <ul><li><strong>{p.title}</strong></li><li>{p.authors}</li>
+      {p.href && <li><a href={p.href}>{p.label}</a></li>}
+    </ul>
+  </article>)}
+</section>

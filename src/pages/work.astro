@@ -10,8 +10,7 @@ import { projects } from '../data/projects';
     <span class="page-label">Work</span>
     <h1>Selected Projects</h1>
     <p class="header-description">
-      Ongoing studies that move between robotics, computer vision, and interaction design. 
-      Each project explores how technical systems can be designed with clarity and precision.
+      Research and engineering projects across aerial navigation, teleoperation, wildfire forecasting, visual perception and design. Each project includes my contribution and its current status.
     </p>
   </section>
 
@@ -21,14 +20,15 @@ import { projects } from '../data/projects';
       <button class="filter-tag is-active" data-filter="all">All</button>
       <button class="filter-tag" data-filter="robotics">Robotics</button>
       <button class="filter-tag" data-filter="cv">Computer Vision</button>
-      <button class="filter-tag" data-filter="interaction">Interaction</button>
+      <button class="filter-tag" data-filter="ml">Machine Learning</button>
+      <button class="filter-tag" data-filter="interaction">Design</button>
     </div>
   </section>
 
   <!-- Projects Grid -->
   <section class="projects-grid">
     {projects.map((project, index) => (
-      <article class="project-item" style={`--delay: ${index * 0.1}s`}>
+      <article class="project-item" data-category={project.category} style={`--delay: ${index * 0.1}s`}>
         <ProjectCard
           title={project.title}
           category={project.category}
@@ -36,6 +36,7 @@ import { projects } from '../data/projects';
           image={project.cover}
           href={`/work/${project.slug}`}
           excerpt={project.excerpt}
+          status={project.status}
         />
       </article>
     ))}
@@ -60,7 +61,22 @@ import { projects } from '../data/projects';
   </section>
 </BaseLayout>
 
+<script>
+const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-tag');
+const categories: Record<string, string[]> = { robotics: ['Robotics'], cv: ['Computer Vision'], ml: ['Machine Learning'], interaction: ['Industrial Design', 'Product Design'] };
+buttons.forEach(button => {
+ button.setAttribute('aria-pressed', String(button.dataset.filter === 'all'));
+ button.addEventListener('click', () => {
+  buttons.forEach(b => { b.classList.toggle('is-active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
+  document.querySelectorAll<HTMLElement>('.project-item').forEach(item => {
+   item.hidden = button.dataset.filter !== 'all' && !(categories[button.dataset.filter || ''] || []).includes(item.dataset.category || '');
+  });
+ });
+});
+</script>
 <style>
+.project-item[hidden] { display: none; }
+
   /* Page Header */
   .work-header {
     margin-bottom: var(--space-6);

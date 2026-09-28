@@ -6,6 +6,10 @@ export type Project = {
   cover: string;
   excerpt: string;
   hero: string;
+  heroCaption?: string;
+  status?: string;
+  organization?: string;
+  role?: string;
   gallery: Array<{ src: string; alt: string; caption: string }>;
   tools?: string[];
   pdf?: string;
@@ -24,7 +28,200 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+  "slug": "truce",
+  "title": "TRUCE: Route-Guided Recovery with Predictive Continuation for Quadrotor Navigation",
+  "category": "Robotics",
+  "year": "2026",
+  "status": "Submitted to ICRA 2027",
+  "organization": "Imperial College London · Systems and Algorithms Laboratory",
+  "role": "Individual research · Supervisor: Dr David Boyle",
+  "cover": "/images/research/truce.svg",
+  "hero": "/images/research/truce.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "Persistent route guidance, recovery from measured vehicle state, and predictive continuation checks for quadrotor navigation.",
+  "overview": "TRUCE studies how a quadrotor can keep making progress when a local planner becomes stuck or its reference diverges from the vehicle state. The framework works around existing planners and separates checks on the planned reference from checks on predicted vehicle motion.",
+  "approach": "The system combines persistent route guidance, recovery initialized from measured vehicle state, and predictive continuation checks. Polynomial references are checked using Bernstein bounds and subdivision. Integrations include EGO v1, EGO v2, MINCO and SANDO.",
+  "deliverables": "On 100 shared MetaUrban tasks with simulated quadrotor dynamics, TRUCE reached the goal in 83% of tasks with no recorded contacts, compared with 22% for official ROS EGO v1 and 26% for EGO v1 with Gatekeeper. A separate 240-run study increased aggregate goal reaching from 104/120 to 118/120 and reduced recorded contacts from eight to zero, at increased computation and travel time. These are simulation results, not a real-world safety guarantee. First-author manuscript with David Boyle, submitted to ICRA 2027.",
+  "tools": [
+    "Quadrotor planning",
+    "Bernstein bounds",
+    "Predictive continuation",
+    "MetaUrban",
+    "EGO / MINCO / SANDO"
+  ],
+  "gallery": []
+},
+{
+  "slug": "wildfire-prediction",
+  "title": "Physics-Constrained Wildfire Spread and Fireline Prediction",
+  "category": "Machine Learning",
+  "year": "2026",
+  "status": "Research in progress",
+  "organization": "Texas A&M University",
+  "role": "Research Assistant · Advisor: Yiwei Lyu · July 2026–present",
+  "cover": "/images/research/wildfire-prediction.svg",
+  "hero": "/images/research/wildfire-prediction.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "Learned spread-rate corrections and differentiable anisotropic Eikonal propagation for fireline and arrival-time forecasting.",
+  "overview": "This research combines physical models of wildfire spread with learned corrections. The goal is to forecast fireline geometry and arrival time while examining how physical constraints can support useful predictions under changing conditions.",
+  "approach": "I develop fireline forecasts using differentiable anisotropic Eikonal propagation, and build FireBench and WRF-SFIRE simulation and evaluation pipelines. Comparisons consider physical and neural baselines, with fireline geometry and arrival-time errors as evaluation targets.",
+  "deliverables": "Current work covers simulation and evaluation pipelines, fireline forecasting, and investigation of fire-intensity prediction and uncertainty modelling using fuel-consumption and energy-budget constraints. Research is ongoing; no final performance claim is made here.",
+  "tools": [
+    "Physics-constrained learning",
+    "Eikonal propagation",
+    "FireBench",
+    "WRF-SFIRE",
+    "Uncertainty modelling"
+  ],
+  "gallery": []
+},
+{
+  "slug": "uav-teleoperation",
+  "title": "UAV Teleoperation and Robotic Manipulation",
+  "category": "Robotics",
+  "year": "2026",
+  "status": "Research in progress",
+  "organization": "Penn State University · Aerial Robots & Interaction (ARI) Lab",
+  "role": "Research Assistant · Advisor: Junyi Geng · July 2026–present",
+  "cover": "/images/research/uav-teleoperation.svg",
+  "hero": "/images/research/uav-teleoperation.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "Operator viewpoints, camera configuration, robotic-arm control and simulation for teleoperation experiments.",
+  "overview": "At the ARI Lab, I work on UAV teleoperation and robotic manipulation, focusing on the views and control functionality used by an operator during experiments.",
+  "approach": "I configure operator viewpoints and camera views for UAV teleoperation, and develop robotic-arm control functionality and software simulations to support teleoperation experiments.",
+  "deliverables": "Ongoing contributions include viewpoint and camera configuration, arm-control functionality, and experimental simulation tools. The project is in development; a completed user study or validated performance improvement is not claimed.",
+  "tools": [
+    "Teleoperation",
+    "Operator viewpoints",
+    "Camera configuration",
+    "Robot control",
+    "Simulation"
+  ],
+  "gallery": []
+},
+{
+  "slug": "connectome-flight",
+  "title": "Connectome-Inspired Flight Control Across Morphologies",
+  "category": "Robotics",
+  "year": "2026",
+  "status": "Early exploration · training not started",
+  "organization": "Independent research exploration",
+  "role": "Research design and data preparation",
+  "cover": "/images/research/connectome-flight.svg",
+  "hero": "/images/research/connectome-flight.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "Exploring whether MaleCNS connectivity can provide useful structural priors for transferable flight controllers.",
+  "overview": "This early-stage project asks whether connectivity, local feedback and descending/ascending organization extracted from the MaleCNS v1.0 connectome can improve disturbance recovery and transfer between multirotor configurations.",
+  "approach": "The planned controller uses a shared recurrent core with perception and actuator adapters specific to each vehicle. The initial scope is multirotors with the same motor count and held-out mass, inertia and layouts. Planned comparisons use matched modular networks and rewired graphs under the same training budget.",
+  "deliverables": "Official MaleCNS v1.0 data have been downloaded and verified. Circuit selection, controller design and simulator selection remain research tasks; training has not started. Transfer across vehicle morphologies is a research objective, not a demonstrated result.",
+  "tools": [
+    "MaleCNS v1.0",
+    "Connectomics",
+    "Recurrent control",
+    "Morphology transfer",
+    "Data verification"
+  ],
+  "gallery": []
+},
+{
+  "slug": "synthetic-data",
+  "title": "Multi-View Synthetic Data and Pose Annotation",
+  "category": "Computer Vision",
+  "year": "2025",
+  "status": "Project completed",
+  "organization": "Independent project",
+  "role": "Blender synthetic-data toolchain · July–August 2025",
+  "cover": "/images/research/synthetic-data.svg",
+  "hero": "/images/research/synthetic-data.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "A Blender Python pipeline for RGB, depth, segmentation and pose annotations with randomized cameras and scenes.",
+  "overview": "I built a synthetic-data toolchain to support object retrieval and pose estimation with aligned image, geometry and annotation outputs.",
+  "approach": "The pipeline combines camera trajectories, domain randomization and viewpoint perturbations in Blender. Pyrender-based simulation, PLY reconstruction and automatic oriented bounding boxes support geometry processing and export.",
+  "deliverables": "A multi-modal generation and annotation pipeline producing RGB, depth, segmentation and pose data, with reconstruction and bounding-box utilities for downstream perception experiments.",
+  "tools": [
+    "Blender Python",
+    "Pyrender",
+    "RGB-D",
+    "Domain randomization",
+    "Pose annotation"
+  ],
+  "gallery": []
+},
+{
+  "slug": "robot-arm-grasping",
+  "title": "Vision-Guided Six-DoF Robotic Grasping",
+  "category": "Robotics",
+  "year": "2024",
+  "status": "Project completed",
+  "organization": "Independent project",
+  "role": "Robotic-arm perception and control · July–September 2024",
+  "cover": "/images/research/robot-arm-grasping.svg",
+  "hero": "/images/research/robot-arm-grasping.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "Object grasping with YOLOv8, Intel RealSense, hand–eye calibration and inverse kinematics.",
+  "overview": "This independent project integrates RGB-D perception and a six-degree-of-freedom robotic arm into an object-grasping pipeline.",
+  "approach": "YOLOv8 detections and Intel RealSense RGB-D measurements provide object observations. Hand–eye calibration maps these measurements into the robot frame, while IKPy provides inverse-kinematics solutions and Python/UART handles arm commands.",
+  "deliverables": "An integrated perception-to-control grasping pipeline linking object detection, depth sensing, calibration, inverse kinematics and hardware communication.",
+  "tools": [
+    "YOLOv8",
+    "Intel RealSense",
+    "IKPy",
+    "Python / UART",
+    "Hand–eye calibration"
+  ],
+  "gallery": []
+},
+{
+  "slug": "household-manipulation",
+  "title": "Vision-Based Household Robot Manipulation",
+  "category": "Robotics",
+  "year": "2024",
+  "status": "Research placement completed",
+  "organization": "KUKA Robotics · Embodied Intelligence",
+  "role": "Research Assistant · July–September 2024",
+  "cover": "/images/research/household-manipulation.svg",
+  "hero": "/images/research/household-manipulation.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "Stereo-vision manipulation, reinforcement-learning pipelines and robot-state monitoring for household tasks.",
+  "overview": "At KUKA Robotics, I worked on vision-based perception and manipulation for household robots, including oven-door and screw-tightening tasks.",
+  "approach": "I implemented stereo-vision task components and built reinforcement-learning pipelines in RoboCasa, Isaac Gym and MuJoCo, including custom rewards, domain randomization and sim-to-real transfer work.",
+  "deliverables": "Contributions included task implementations, simulation pipelines, ROS monitoring and robot-state displays, as well as 6D pose-estimation algorithms, experiments and manuscript writing.",
+  "tools": [
+    "Stereo vision",
+    "RoboCasa",
+    "Isaac Gym",
+    "MuJoCo",
+    "ROS"
+  ],
+  "gallery": []
+},
+{
+  "slug": "statistical-machine-learning",
+  "title": "Statistical Machine Learning for GDP Classification",
+  "category": "Machine Learning",
+  "year": "2024",
+  "status": "Academic project completed",
+  "organization": "Imperial College London",
+  "role": "Data Science project · April–June 2024",
+  "cover": "/images/research/statistical-machine-learning.svg",
+  "hero": "/images/research/statistical-machine-learning.svg",
+  "heroCaption": "Concept diagram illustrating the project approach.",
+  "excerpt": "Comparing Random Forest and XGBoost for GDP classification, with model selection and feature analysis.",
+  "overview": "This academic project studies classification using statistical machine-learning methods and examines the contribution of feature selection and model tuning.",
+  "approach": "I used Random Forest and XGBoost with GridSearchCV for tuning, recursive feature elimination for feature selection, and UMAP to inspect class separability.",
+  "deliverables": "The project achieved 81.7% test accuracy for GDP classification on its evaluation split. This result is specific to the project dataset and split.",
+  "tools": [
+    "Random Forest",
+    "XGBoost",
+    "GridSearchCV",
+    "RFE",
+    "UMAP"
+  ],
+  "gallery": []
+},
+  {
     slug: 'teleoperation',
+    status: 'Project completed',
     title: 'Mixed-Reality Humanoid Robot Teleoperation',
     category: 'Robotics', 
     year: '2025',
@@ -32,19 +229,18 @@ export const projects: Project[] = [
       '/images/Teleop/cover.jpg',
     hero:
       '/images/Teleop/cover.jpg',
-    excerpt:
-      'Apple Vision Pro-driven control system translating human gesture into humanoid behavior. Real-time inverse kinematics, depth-based collision avoidance, and haptic feedback loops for intuitive robot manipulation.',
-    tools: [ 'Inverse Kinematics', 'Apple Vision Pro SDK', 'Real-time Collision Avoidance', 'Haptic Feedback'],
-    overview: 'This project introduces a mixed-reality teleoperation system for humanoid robots using the Apple Vision Pro. The system translates natural human gestures into precise robotic movements in real-time, enabling intuitive control without the need for complex controllers or extensive training.',
-    approach: 'We implemented a real-time inverse kinematics solver that maps human hand and arm movements to the robot\'s high-DOF kinematic chain. The system incorporates depth-based collision avoidance to prevent unintended contacts and provides haptic feedback to the user, creating a closed-loop control system.',
-    deliverables: 'The final outcome is a fully functional teleoperation suite compatible with ROS2-based humanoid robots. It includes a Unity-based VR interface, a Python backend for kinematic solving, and a low-latency communication bridge.',
+    excerpt: "Vision Pro humanoid teleoperation with spatial anchoring, hand/object tracking, streaming and demonstration recording.",
+    tools: ["Apple Vision Pro", "Spatial anchoring", "Hand/object tracking", "Bidirectional streaming", "Data collection"],
+    overview: "During my 2025 research placement at Midea Group, I developed mixed-reality teleoperation functionality for humanoid manipulation and demonstration collection.",
+    approach: "The system combines spatial anchoring, hand/object tracking, bidirectional streaming and recording/playback, supporting manipulation experiments and reinforcement-learning data collection.",
+    deliverables: "A teleoperation and demonstration-recording workflow developed alongside perception, control and visualization integration.",
     zh: {
-      title: '混合现实人形机器人遥操作',
-      category: '机器人',
-      excerpt: '基于 Apple Vision Pro 的控制系统，将人类手势转化为人形机器人的行为。实现了实时逆运动学、基于深度的避障以及力反馈循环，实现直观的机器人操控。',
-      overview: '本项目介绍了一种利用 Apple Vision Pro 实现的人形机器人混合现实遥操作系统。该系统能够实时将自然的人类手势转化为精确的机器人动作，无需复杂的控制器或大量培训即可实现直观控制。',
-      approach: '我们实现了一个实时逆运动学求解器，将人手和手臂的运动映射到机器人的高自由度运动链上。系统集成了基于深度的避障功能以防止意外接触，并向用户提供力反馈，从而创建一个闭环控制系统。',
-      deliverables: '最终成果是一套完全兼容 ROS2 人形机器人的遥操作套件。它包括一个基于 Unity 的 VR 接口、用于运动学求解的 Python 后端以及低延迟通信桥接。'
+    "title": "混合现实人形机器人遥操作",
+    "category": "机器人",
+    "excerpt": "基于 Vision Pro 的空间锚定、手部与物体跟踪、双向流传输及演示录制。",
+    "overview": "在美的集团的研究实习中开发人形机器人遥操作与演示采集功能。",
+    "approach": "集成空间锚定、跟踪、双向流传输与录制回放，支持操作实验及强化学习数据采集。",
+    "deliverables": "遥操作和演示录制流程，以及感知、控制和可视化的系统集成。"
     },
     gallery: [
       {
@@ -61,26 +257,26 @@ export const projects: Project[] = [
   },
   {
     slug: 'pose-estimation',
-    title: 'One-Shot 6D Pose Estimation',
+    status: 'Project completed',
+    title: "Open-Vocabulary 6D Pose Estimation",
     category: 'Computer Vision',
     year: '2025',
     cover:
       '/images/6dpose/6Dposeestimate.jpg',
     hero:
       '/images/6dpose/6Dposeestimate.jpg',
-    excerpt:
-      'Open-vocabulary object understanding from a single demonstration. Synthetic dataset generation in Blender, real-time tracking refinement via Kalman filters, enabling robots to manipulate novel objects without retraining.',
+    excerpt: "Integrating GroundingDINO, SAM-HQ, DINOv3 and FoundationPose for CAD-based and non-CAD object pose estimation.",
     tools: ['PyTorch', 'Blender', 'Computer Vision', 'ROS', 'Deep Learning'],
-    overview: 'This research addresses the challenge of enabling robots to manipulate novel objects without extensive retraining. We developed a one-shot 6D pose estimation pipeline that allows a robot to understand and track an object\'s position and orientation in 3D space given only a single reference image or demonstration.',
-    approach: 'Our approach leverages synthetic data generation to bridge the gap between limited real-world samples and deep learning requirements. We built a procedural generation pipeline in Blender to create large-scale synthetic training datasets from single object scans. For real-time tracking, we integrated a Kalman filter-based refinement step to smooth out jitter and handle temporary occlusions.',
-    deliverables: 'The project resulted in a robust 6D pose estimation pipeline, a synthetic data generation tool for Blender,and a 1300 object dataset for training and evaluation.',
+    overview: "This work connects open-vocabulary detection and segmentation with object pose estimation for robotic manipulation.",
+    approach: "I integrated GroundingDINO, SAM-HQ, DINOv3 and FoundationPose to support CAD-based and non-CAD object workflows, with synthetic data and geometry-processing tools supporting experiments.",
+    deliverables: "An integrated perception pipeline developed during my 2025 Midea Group research placement, supported by a separate Blender synthetic-data toolchain.",
     zh: {
-      title: '单样本 6D 姿态估计',
-      category: '计算机视觉',
-      excerpt: '通过单次演示实现的开放词汇物体理解。在 Blender 中生成合成数据集，通过卡尔曼滤波进行实时跟踪优化，使机器人无需重新训练即可操作新物体。',
-      overview: '本研究旨在解决机器人无需大量重新训练即可操作新物体的挑战。我们开发了一种单样本 6D 姿态估计流程，使机器人仅凭一张参考图像或一次演示，就能理解并跟踪物体在 3D 空间中的位置和方向。',
-      approach: '我们的方法利用合成数据生成来弥补有限的真实样本与深度学习需求之间的差距。我们在 Blender 中构建了一个程序化生成流程，从单个物体扫描创建大规模合成训练数据集。对于实时跟踪，我们集成了基于卡尔曼滤波的优化步骤，以消除抖动并处理临时遮挡。',
-      deliverables: '项目成果包括一个稳健的 6D 姿态估计流程、一个 Blender 合成数据生成工具，以及一个包含 1300 个物体的用于训练和评估的数据集。'
+    "title": "开放词汇 6D 位姿估计",
+    "category": "计算机视觉",
+    "excerpt": "集成 GroundingDINO、SAM-HQ、DINOv3 和 FoundationPose，支持有 CAD 与无 CAD 的物体位姿估计。",
+    "overview": "将开放词汇检测与分割连接到机器人操作的物体位姿估计流程。",
+    "approach": "集成检测、分割、特征与位姿估计模块，并用合成数据与几何处理工具支持实验。",
+    "deliverables": "在美的研究实习期间开发的感知流程，以及独立的 Blender 合成数据工具链。"
     },
     gallery: [
       {
@@ -97,6 +293,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nature-kit',
+    status: 'Project completed',
     title: 'Nature Kit — Children\'s Devices',
     category: 'Industrial Design',
     year: '2025',
@@ -104,19 +301,18 @@ export const projects: Project[] = [
       '/images/naturekit/cover.png',
     hero:
       '/images/naturekit/cover.png',
-    excerpt:
-      'Teachable behavior systems for children aged 0–6. Embedding sensor feedback, soft material interfaces, and habit formation through calm interaction patterns that grow with the child.',
+    excerpt: "An interactive early-childhood product developed through museum and nursery research, CAD, interface design and generative storytelling.",
     tools: ['JavaScript', 'Python', 'CAD', 'Flask', 'SSL', 'Web Development'],
-    overview: 'Nature Kit is a series of interactive devices designed to foster curiosity and healthy habits in early childhood. Moving away from screen-based interactions, these devices use tactile feedback, soft materials, and gentle light to guide children through daily routines and learning activities.',
-    approach: 'The design process involved extensive user research with parents and early childhood educators. We focused on "calm technology" principles—creating devices that inform without demanding attention. Technically, we embedded capacitive sensors and soft actuators into silicone and fabric enclosures, controlled by microcontrollers running custom behavior loops.',
-    deliverables: 'We produced a family of three functional prototypes: a sleep companion, a hygiene habit builder, and an outdoor exploration tool. Each device features a custom-designed PCB and a soft-touch enclosure.',
+    overview: "Nature Kit is an industrial design engineering project exploring interactive products for early childhood.",
+    approach: "Museum and nursery research informed the concept. I developed manufacturing-ready CAD, a front-end interface and generative storytelling, alongside business and cost analysis.",
+    deliverables: "A product design, CAD models, interface and storytelling work, with manufacturing and business considerations documented in the project portfolio.",
     zh: {
-      title: 'Nature Kit — 儿童交互设备',
-      category: '工业设计',
-      excerpt: '面向 0-6 岁儿童的可教学行为系统。嵌入传感器反馈、柔软材质界面，通过伴随儿童成长的温和交互模式养成习惯。',
-      overview: 'Nature Kit 是一系列旨在培养幼儿好奇心和健康习惯的交互设备。这些设备摒弃了基于屏幕的交互，利用触觉反馈、柔软材料和柔和的灯光，引导儿童完成日常活动和学习活动。',
-      approach: '设计过程包括与父母和幼儿教育工作者的广泛用户研究。我们专注于“平静技术”原则——创造能够传达信息而不强求关注的设备。在技术上，我们将电容传感器和软致动器嵌入硅胶和织物外壳中，由运行自定义行为循环的微控制器控制。',
-      deliverables: '我们制作了三个功能原型系列：睡眠伴侣、卫生习惯养成器和户外探索工具。每个设备都具有定制设计的 PCB 和柔软触感的外壳。'
+    "title": "Nature Kit — 儿童交互产品",
+    "category": "工业设计",
+    "excerpt": "通过博物馆与幼儿园调研，结合 CAD、界面设计与生成式故事设计儿童交互产品。",
+    "overview": "探索幼儿交互产品的工业设计工程项目。",
+    "approach": "结合用户调研、面向制造的 CAD、前端界面、生成式故事及商业成本分析。",
+    "deliverables": "产品设计、CAD 模型、界面和故事模块，以及制造和商业分析。"
     },
     gallery: [
       {
@@ -134,6 +330,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'pourfect',
+    status: 'Project completed',
     title: 'Pourfect',
     category: 'Product Design',
     year: '2024',
@@ -170,5 +367,7 @@ export const projects: Project[] = [
     pdf: '/projects/hcde.pdf',  // 在这里添加 PDF 路径
   }
 ];
+
+projects.sort((a, b) => Number(b.year) - Number(a.year));
 
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);

@@ -1,10 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Publications from '../components/Publications.astro';
 import { projects } from '../data/projects';
 
-// Get featured projects (first 3)
-const featuredProjects = projects.slice(0, 3);
+const featuredProjects = ['truce', 'wildfire-prediction', 'uav-teleoperation', 'teleoperation'].map(slug => projects.find(p => p.slug === slug)!);
 ---
 
 <BaseLayout title="Boxuan Ye">
@@ -25,10 +24,7 @@ const featuredProjects = projects.slice(0, 3);
           You can also call me Stephen if you wish
         </p>
         <p class="hero-description animate-fade-in-up stagger-2">
-          I work across robotics, computer vision and embodied AI—bridging learning-based perception
-          with verifiable, safe planning. My current research builds certified safety layers for UAV
-          navigation in dynamic crowds; past work spans mixed-reality teleoperation, open-vocabulary
-          6D pose estimation, and vision–language–action policies for humanoid manipulation.
+          I study robotics and machine learning at Imperial College London. My work spans quadrotor navigation and recovery, physics-constrained wildfire forecasting, teleoperation, and visual perception for manipulation.
         </p>
         <div class="hero-actions animate-fade-in-up stagger-3">
           <a href="#projects" class="btn btn-primary">
@@ -55,20 +51,20 @@ const featuredProjects = projects.slice(0, 3);
             </div>
             <div class="fact-item">
               <dt>Focus</dt>
-              <dd>Robotics · CV · Interaction</dd>
+              <dd>Robotics · Learning · Perception</dd>
             </div>
             <div class="fact-item">
               <dt>Status</dt>
               <dd class="status-available">
                 <span class="status-dot"></span>
-                Open to opportunities
+                PhD opportunities · 2027
               </dd>
             </div>
           </dl>
         </div>
         <p class="meta-note">
           Currently studying at the <strong>Dyson School of Design Engineering</strong>, Imperial College London,
-          and researching certified safe navigation for aerial robots at the Systems and Algorithms Laboratory.
+          with research at Imperial’s Systems and Algorithms Laboratory, Penn State’s ARI Lab, and Texas A&amp;M University.
         </p>
       </aside>
     </div>
@@ -77,24 +73,24 @@ const featuredProjects = projects.slice(0, 3);
   <!-- WORKING EXPERIENCES -->
   <section class="grid-columns detail-grid" id="experience">
     <div class="detail-column">
-      <h2>Working Experiences</h2>
+      <h2>Research & Experience</h2>
       <h3>Robotics · AI · Design Engineering</h3>
       <p>
-          My work sits at the intersection of robot navigation, manipulation, and perception. I build systems that understand objects, predict human motion, and come with guarantees about how they behave. Recent work spans a certified safety layer for quadrotors flying near pedestrians (Imperial, with Dr David Boyle), humanoid teleoperation and vision–language–action deployment at Midea Group, and embodied-intelligence research at KUKA Robotics.
+          At Imperial, I develop TRUCE with Dr David Boyle for quadrotor navigation. Since July 2026, I have also worked with Junyi Geng at Penn State on UAV teleoperation and robotic manipulation, and Yiwei Lyu at Texas A&amp;M on wildfire prediction. Earlier research placements at Midea Group and KUKA Robotics focused on humanoid teleoperation, visual perception and manipulation.
       </p>
 
       <ul class="detail-list">
         <li>
           <span class="list-icon">🛸</span>
-          Certified safe go-around navigation for UAVs in dynamic crowds
+          TRUCE quadrotor navigation · submitted to ICRA 2027
         </li>
         <li>
           <span class="list-icon">🤖</span>
-          Mixed-reality teleoperation & π0.5 VLA policies for humanoid robots
+          UAV and humanoid teleoperation · robotic manipulation
         </li>
         <li>
           <span class="list-icon">👁️</span>
-          Open-vocabulary 6D pose estimation pipelines
+          Physics-constrained wildfire forecasting · 6D pose estimation
         </li>
       </ul>
     </div>
@@ -146,6 +142,7 @@ const featuredProjects = projects.slice(0, 3);
         </figure>
         <div class="project-feature__content">
           <span class="project-meta">{project.category} · {project.year}</span>
+          {project.status && <p class="project-status">{project.status}</p>}
           <h3>{project.title}</h3>
           <p>{project.excerpt}</p>
           <span class="project-link">
@@ -174,46 +171,20 @@ const featuredProjects = projects.slice(0, 3);
   <section class="grid-columns" id="publications">
     <div class="page-title">
       <h2>Publications</h2>
-      <h3>Peer-reviewed & in preparation</h3>
+      <h3>Published work & submitted manuscript</h3>
     </div>
   </section>
 
-  <section class="grid-columns info-aside">
-    <article class="info-card">
-      <h3>In preparation · IEEE RA-L / ICRA 2027</h3>
-      <ul>
-        <li><strong>Certified Safe Go-Around for UAV Navigation in Dynamic Crowds</strong></li>
-        <li><strong>Ye, B.</strong>, & Boyle, D. — first-author manuscript</li>
-      </ul>
-    </article>
-
-    <article class="info-card">
-      <h3>IEEE Robotics and Automation Letters · 2026</h3>
-      <ul>
-        <li><strong>Bridging the Depth Gap: Adaptive Scene-Instance Alignment for Training-Free Depth Refinement in Robotic Manipulation Scenes</strong></li>
-        <li>Hou, P., Zhang, Y., <strong>Ye, B.</strong>, & Wu, Y. · <a href="https://doi.org/10.1109/LRA.2026.3673899" target="_blank" rel="noopener">doi:10.1109/LRA.2026.3673899</a></li>
-      </ul>
-    </article>
-
-    <article class="info-card">
-      <h3>Engineering Applications of AI · 2025</h3>
-      <ul>
-        <li><strong>A Lightweight Network for Category-Level Open-Vocabulary Object Pose Estimation with Enhanced Cross Implicit Space Transformation</strong></li>
-        <li>Hou, P., Zhang, Y., Zhou, W., <strong>Ye, B.</strong>, & Wu, Y. · Vol. 155, 110890 · <a href="https://doi.org/10.1016/j.engappai.2025.110890" target="_blank" rel="noopener">doi:10.1016/j.engappai.2025.110890</a></li>
-      </ul>
-    </article>
-  </section>
+  <Publications />
 
   <!-- EDUCATION -->
   <section class="grid-columns detail-grid" id="education">
     <div class="detail-column">
       <h2>Education Background</h2>
-      <h3>Robotics, interaction, soft infrastructures</h3>
+      <h3>Design Engineering at Imperial</h3>
 
       <p>
-        My ongoing work moves between engineering and narrative systems, exploring how tools can be
-        designed with clarity, emotional distance, and precision—similar to the logic of editorial
-        design.
+        My four-year integrated degree combines undergraduate and master’s study, with coursework in machine learning, robotics, computing, data science, electronics and finite element analysis.
       </p>
 
       <div class="education-timeline">
@@ -222,17 +193,11 @@ const featuredProjects = projects.slice(0, 3);
           <div class="timeline-content">
             <span class="timeline-date">2023 - 2027</span>
             <h4>MEng Design Engineering · First Class (Expected)</h4>
+            <p>Four-year integrated Bachelor’s and Master’s degree</p>
             <p>Imperial College London · Dyson School of Design Engineering</p>
           </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2020 - 2023</span>
-            <h4>High School</h4>
-            <p>Focus on Mathematics, Physics & Computing</p>
-          </div>
-        </div>
+
       </div>
     </div>
 
@@ -248,11 +213,11 @@ const featuredProjects = projects.slice(0, 3);
       <ul class="detail-list">
         <li>
           <span class="list-icon">🛸</span>
-          Certified motion planning for aerial robots in dynamic human environments
+          Reliable aerial navigation, recovery and motion planning
         </li>
         <li>
           <span class="list-icon">🧠</span>
-          Vision–language–action policies & open-vocabulary object reasoning
+          Robot learning, teleoperation and embodied intelligence
         </li>
         <li>
           <span class="list-icon">👁️</span>
@@ -260,7 +225,7 @@ const featuredProjects = projects.slice(0, 3);
         </li>
         <li>
           <span class="list-icon">🛰️</span>
-          Multi-sensor perception: RGB-D, stereo, and depth-aware safety layers
+          Physics-constrained learning and connectome-inspired control
         </li>
       </ul>
     </div>

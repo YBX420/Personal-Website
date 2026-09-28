@@ -3,12 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ImageFrame from '../components/ImageFrame.astro';
 ---
 
-<BaseLayout title="About" description="Learn more about Boxuan Ye - robotics, design engineering, and soft technology.">
+<BaseLayout title="About" description="Boxuan Ye: robotics and machine learning research at Imperial, Penn State and Texas A&M.">
   <!-- Page Header -->
   <section class="about-header">
     <div class="about-header__content">
       <span class="page-label">About</span>
-      <h1>Building tools with technical precision and calm clarity</h1>
+      <h1>Building and understanding autonomous systems</h1>
     </div>
   </section>
 
@@ -17,21 +17,15 @@ import ImageFrame from '../components/ImageFrame.astro';
     <div class="about-text">
       <div class="about-intro">
         <p class="lead-text">
-          I work across robotics, interaction, and design engineering, building systems where
-          technical tools behave with the calm clarity of editorial objects.
+          I am an MEng Design Engineering student at Imperial College London, working on robot navigation, learning, perception and teleoperation.
         </p>
       </div>
       
       <div class="about-body">
-        <p>
-          My practice sits between prototyping, computer vision, and narrative research—turning technical processes into diagrams, interfaces, and small tools that people can actually use. 
-        </p>
-        <p>
-          Lately, I’ve been exploring how soft technology can shape everyday behaviour: mixed-reality teleoperation, open-vocabulary one-shot 6D pose pipelines, interaction systems for young children, and speculative studies around food and ecological futures. I’m interested in how engineering, storytelling, and interface logic can share the same grid—precise, but not cold.
-        </p>
-        <p>
-          I currently study Design Engineering at Imperial College London. Outside of robotics, I play guitar, bass and make small music sketches—sometimes ambient loops, sometimes riffs for friends or our band. I treat music a bit like prototyping: layering, refining, and listening for behaviour. It’s a space where ideas stay loose, and where technical work finds a quieter rhythm.
-        </p>
+<p>My research connects algorithms with the systems they run on. At Imperial’s Systems and Algorithms Laboratory, I develop TRUCE with Dr David Boyle: route-guided recovery and predictive continuation for quadrotor navigation. Our manuscript has been submitted to ICRA 2027.</p>
+<p>I also work with Junyi Geng at Penn State’s Aerial Robots &amp; Interaction Lab on UAV teleoperation and robotic manipulation, and Yiwei Lyu at Texas A&amp;M University on physics-constrained wildfire forecasting. Earlier placements at Midea Group and KUKA Robotics covered mixed-reality teleoperation, open-vocabulary 6D pose estimation and household manipulation.</p>
+<p>My degree is a four-year integrated Bachelor’s and Master’s, with graduation expected in June 2027. I am interested in PhD opportunities spanning robotics and machine learning. Alongside these projects, I am exploring connectome-inspired flight control; this work is currently at the research-design and data-preparation stage.</p>
+<p>Outside research, I play bass in Melon Band and enjoy keyboards, film photography, Formula 1, racing, model aircraft and cars, and PC hardware. My design background also includes interactive products and user research.</p>
       </div>
       
       <!-- Contact Section -->
@@ -97,7 +91,7 @@ import ImageFrame from '../components/ImageFrame.astro';
         <h3>Computer Vision & AI</h3>
         <ul>
           <li>OpenCV</li>
-          <li>PyTorch / TensorFlow</li>
+          <li>PyTorch / Open3D</li>
           <li>6D Pose Estimation</li>
           <li>Object Detection</li>
           <li>Depth Sensing</li>
@@ -109,8 +103,8 @@ import ImageFrame from '../components/ImageFrame.astro';
         <ul>
           <li>Figma</li>
           <li>Blender</li>
-          <li>SolidWorks</li>
-          <li>Adobe Creative Suite</li>
+          <li>Fusion 360</li>
+          <li>Manufacturing-ready CAD</li>
           <li>User Research</li>
         </ul>
       </div>
@@ -121,7 +115,7 @@ import ImageFrame from '../components/ImageFrame.astro';
           <li>Python</li>
           <li>JavaScript / TypeScript</li>
           <li>React / Astro</li>
-          <li>C++ (Arduino)</li>
+          <li>C++ / MATLAB</li>
           <li>Git & CI/CD</li>
         </ul>
       </div>
@@ -134,21 +128,9 @@ import ImageFrame from '../components/ImageFrame.astro';
 
     <div class="timeline">
 
-      <!-- UAV Certified Safety Research -->
-      <div class="timeline-item">
-        <div class="timeline-marker"></div>
-        <div class="timeline-content">
-          <span class="timeline-date">2026 · Apr — Present</span>
-          <h3>Individual Researcher — Certified Safe UAV Navigation</h3>
-          <p class="timeline-org">Systems and Algorithms Laboratory · Imperial College London · Supervised by Dr David Boyle</p>
-          <p class="timeline-desc">
-            Building a certified safety layer that lets a quadrotor fly the fastest safe go-around near
-            moving pedestrians: Kalman-predicted obstacle trajectories, an EGO-Planner backbone, and a
-            Bernstein / de Casteljau continuous-time collision certificate. Zero collisions across 304
-            certified flights on a 38-scenario MetaUrban benchmark; first-author manuscript in preparation.
-          </p>
-        </div>
-      </div>
+<div class="timeline-item"><div class="timeline-marker"></div><div class="timeline-content"><span class="timeline-date">2026 · Jul — Present</span><h3>UAV Teleoperation and Robotic Manipulation</h3><p class="timeline-org">Penn State University · Aerial Robots &amp; Interaction (ARI) Lab · Research Assistant · Advisor: Junyi Geng · July 2026–present</p><p class="timeline-desc">I configure operator viewpoints and camera views for UAV teleoperation, and develop robotic-arm control functionality and software simulations to support teleoperation experiments. <a href="/work/uav-teleoperation">View project</a></p></div></div>
+<div class="timeline-item"><div class="timeline-marker"></div><div class="timeline-content"><span class="timeline-date">2026 · Jul — Present</span><h3>Physics-Constrained Wildfire Spread and Fireline Prediction</h3><p class="timeline-org">Texas A&amp;M University · Research Assistant · Advisor: Yiwei Lyu · July 2026–present</p><p class="timeline-desc">I develop fireline forecasts using differentiable anisotropic Eikonal propagation, and build FireBench and WRF-SFIRE simulation and evaluation pipelines. Comparisons consider physical and neural baselines, with fireline geometry and arrival-time errors as evaluation targets. <a href="/work/wildfire-prediction">View project</a></p></div></div>
+<div class="timeline-item"><div class="timeline-marker"></div><div class="timeline-content"><span class="timeline-date">2026 · Apr — Present</span><h3>TRUCE: Route-Guided Recovery with Predictive Continuation for Quadrotor Navigation</h3><p class="timeline-org">Imperial College London · Systems and Algorithms Laboratory · Individual research · Supervisor: Dr David Boyle</p><p class="timeline-desc">Developed TRUCE around existing quadrotor planners. On 100 shared MetaUrban simulation tasks, reached the goal in 83% of tasks with no recorded contacts. First-author manuscript submitted to ICRA 2027. <a href="/work/truce">View project</a></p></div></div>
 
       <!-- Teaching Assistant -->
       <div class="timeline-item">
@@ -203,12 +185,12 @@ import ImageFrame from '../components/ImageFrame.astro';
           <h3>Bassist</h3>
           <p class="timeline-org">Melon Band · Imperial College London</p>
           <p class="timeline-desc">
-            Perform each term as the band’s bassist. Designed an internal rehearsal-scheduling algorithm to
-            improve availability and coordination across members.
+            Bassist in Melon Band at Imperial College London.
           </p>
         </div>
       </div>
 
+<div class="timeline-item"><div class="timeline-marker"></div><div class="timeline-content"><span class="timeline-date">2024 — 2025</span><h3>Workshop Manager</h3><p class="timeline-org">DesSoc · Imperial College London</p></div></div>
       <!-- Motorsport -->
       <div class="timeline-item">
         <div class="timeline-marker"></div>
@@ -228,10 +210,10 @@ import ImageFrame from '../components/ImageFrame.astro';
         <div class="timeline-marker"></div>
         <div class="timeline-content">
           <span class="timeline-date">2023 — Present</span>
-          <h3>MEng Design Engineering</h3>
+          <h3>MEng Design Engineering · 2023–2027</h3>
           <p class="timeline-org">Imperial College London · Dyson School</p>
           <p class="timeline-desc">
-            Working across robotics, AI perception, and interaction systems. Coursework and self-initiated
+            Four-year integrated Bachelor’s and Master’s degree, First Class expected. Coursework and independent
             projects span teleoperation, 6D pose pipelines, and computational design tools.
           </p>
         </div>

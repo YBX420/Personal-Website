@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/projects';
+import Publications from '../../components/Publications.astro';
 import { useTranslations } from '../../i18n/utils';
 
 const lang = 'zh';
@@ -31,7 +32,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
           {t('hero.subtitle')}
         </p>
         <p class="hero-description animate-fade-in-up stagger-2">
-          我的研究横跨机器人、计算机视觉与具身智能，关注如何把基于学习的感知和可验证的安全规划结合起来。目前在做动态人群中无人机导航的可认证安全层；此前做过人形机器人的混合现实遥操作、开放词汇 6D 位姿估计，以及视觉-语言-动作（VLA）策略部署。
+          我在帝国理工学院学习设计工程，研究机器人与机器学习。目前的工作包括 TRUCE 四旋翼导航、物理约束野火预测、无人机遥操作和机器人视觉感知。
         </p>
         <div class="hero-actions animate-fade-in-up stagger-3">
           <a href="#projects" class="btn btn-primary">
@@ -71,7 +72,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
         </div>
         <p class="meta-note">
           目前就读于<strong>帝国理工学院戴森设计工程学院</strong>，
-          在系统与算法实验室（Systems and Algorithms Laboratory）跟随 Dr David Boyle 做无人机可认证安全导航研究。
+          在帝国理工系统与算法实验室跟随 Dr David Boyle 研究 TRUCE，同时参与 Penn State 的遥操作研究和 Texas A&M 的野火预测研究。
         </p>
       </aside>
     </div>
@@ -83,13 +84,13 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
       <h2>{t('section.working_experiences')}</h2>
       <h3>机器人 · AI · 设计工程</h3>
       <p>
-          我的工作集中在机器人导航、操作与感知的交叉领域：我希望做出来的系统不只是能理解物体、预测行人运动，还能对自己的行为给出可验证的保证。最近的经历包括在帝国理工研究四旋翼在行人附近飞行的可认证安全层，在美的集团中央研究院做人形机器人遥操作与 VLA 策略部署，以及在库卡机器人（KUKA）做具身智能相关研发。
+          我在帝国理工研究四旋翼路径引导、恢复与预测延续；自 2026 年 7 月起，在 Penn State 与 Junyi Geng 合作研究遥操作和机械臂控制，在 Texas A&M 与 Yiwei Lyu 合作研究野火传播预测。此前在美的和库卡从事遥操作、视觉感知与机器人操作研究。
       </p>
 
       <ul class="detail-list">
         <li>
           <span class="list-icon">🛸</span>
-          动态人群中无人机的可认证安全绕行规划
+          TRUCE 四旋翼导航：已投稿 ICRA 2027
         </li>
         <li>
           <span class="list-icon">🤖</span>
@@ -178,35 +179,11 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
   <section class="grid-columns" id="publications">
     <div class="page-title">
       <h2>论文发表</h2>
-      <h3>已发表与撰写中</h3>
+      <h3>已发表论文与已投稿稿件</h3>
     </div>
   </section>
 
-  <section class="grid-columns info-aside">
-    <article class="info-card">
-      <h3>撰写中 · IEEE RA-L / ICRA 2027</h3>
-      <ul>
-        <li><strong>Certified Safe Go-Around for UAV Navigation in Dynamic Crowds</strong></li>
-        <li><strong>Ye, B.</strong>, & Boyle, D. — 第一作者，撰写中</li>
-      </ul>
-    </article>
-
-    <article class="info-card">
-      <h3>IEEE Robotics and Automation Letters · 2026</h3>
-      <ul>
-        <li><strong>Bridging the Depth Gap: Adaptive Scene-Instance Alignment for Training-Free Depth Refinement in Robotic Manipulation Scenes</strong></li>
-        <li>Hou, P., Zhang, Y., <strong>Ye, B.</strong>, & Wu, Y. · <a href="https://doi.org/10.1109/LRA.2026.3673899" target="_blank" rel="noopener">doi:10.1109/LRA.2026.3673899</a></li>
-      </ul>
-    </article>
-
-    <article class="info-card">
-      <h3>Engineering Applications of AI · 2025</h3>
-      <ul>
-        <li><strong>A Lightweight Network for Category-Level Open-Vocabulary Object Pose Estimation with Enhanced Cross Implicit Space Transformation</strong></li>
-        <li>Hou, P., Zhang, Y., Zhou, W., <strong>Ye, B.</strong>, & Wu, Y. · Vol. 155, 110890 · <a href="https://doi.org/10.1016/j.engappai.2025.110890" target="_blank" rel="noopener">doi:10.1016/j.engappai.2025.110890</a></li>
-      </ul>
-    </article>
-  </section>
+  <Publications />
 
   <!-- EDUCATION -->
   <section class="grid-columns detail-grid" id="education">
@@ -223,18 +200,11 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
           <div class="timeline-marker"></div>
           <div class="timeline-content">
             <span class="timeline-date">2023 - 2027</span>
-            <h4>设计工程硕士 (MEng) · 一等学位（预期）</h4>
+            <h4>设计工程 MEng（四年制本硕一体）· 一等学位（预期）</h4>
             <p>帝国理工学院 · 戴森设计工程学院</p>
           </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2020 - 2023</span>
-            <h4>高中</h4>
-            <p>主修数学、物理和计算机</p>
-          </div>
-        </div>
+
       </div>
     </div>
 
@@ -249,7 +219,7 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
       <ul class="detail-list">
         <li>
           <span class="list-icon">🛸</span>
-          动态人群环境中空中机器人的可认证运动规划
+          空中机器人导航、恢复与运动规划
         </li>
         <li>
           <span class="list-icon">🧠</span>
@@ -538,7 +508,3 @@ const featuredProjects = projects.slice(0, 3).map(p => ({
     }
   }
 </style>
-
-
-
-

@@ -6,9 +6,10 @@ interface Props {
   href: string;
   year?: string;
   excerpt?: string;
+  status?: string;
 }
 
-const { title, category, image, href, year, excerpt } = Astro.props as Props;
+const { title, category, image, href, year, excerpt, status } = Astro.props as Props;
 ---
 
 <a class="project-card" href={href}>
@@ -29,6 +30,7 @@ const { title, category, image, href, year, excerpt } = Astro.props as Props;
       {category}
       {year && <span class="project-card__year">· {year}</span>}
     </span>
+    {status && <span class="project-status">{status}</span>}
     <h3 class="project-card__title">{title}</h3>
     {excerpt && <p class="project-card__excerpt">{excerpt}</p>}
   </div>

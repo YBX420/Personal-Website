@@ -38,6 +38,7 @@ const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
     <div class="project-header__meta">
       <span class="chip chip-primary">{project.category}</span>
       <span class="project-year">{project.year}</span>
+      {project.status && <span class="chip">{project.status}</span>}
     </div>
     <h1 class="project-header__title">{project.title}</h1>
     <p class="project-header__excerpt">{project.excerpt}</p>
@@ -47,9 +48,10 @@ const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
   <section class="project-hero">
     <ImageFrame
       src={project.hero}
-      alt={`${project.title} hero image`}
+      alt={project.heroCaption || `${project.title} hero image`}
       grain={true}
     />
+    {project.heroCaption && <p class="hero-caption">{project.heroCaption}</p>}
   </section>
 
   <!-- Project Content -->
@@ -71,7 +73,7 @@ const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
       
       {project.deliverables && (
         <>
-          <h2>Deliverables</h2>
+          <h2>Results &amp; Current Status</h2>
           <p>{project.deliverables}</p>
         </>
       )}
@@ -85,6 +87,9 @@ const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
       <div class="sidebar-card">
         <h4>Project Details</h4>
         <dl class="project-details">
+{project.status && <div class="detail-row"><dt>Status</dt><dd>{project.status}</dd></div>}
+{project.organization && <div class="detail-row"><dt>Institution</dt><dd>{project.organization}</dd></div>}
+{project.role && <div class="detail-row"><dt>Role</dt><dd>{project.role}</dd></div>}
           <div class="detail-row">
             <dt>Category</dt>
             <dd>{project.category}</dd>
@@ -190,6 +195,8 @@ const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
 </BaseLayout>
 
 <style>
+  .hero-caption { color: var(--color-text-secondary); font-size: .875rem; margin-top: 1rem; }
+  .detail-row dd { overflow-wrap: anywhere; }
   /* Back Navigation */
   .back-nav {
     margin-bottom: var(--space-6);
