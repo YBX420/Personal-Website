@@ -131,15 +131,15 @@ const featuredProjects = ['truce', 'wildfire-prediction', 'uav-teleoperation', '
 
   <section class="project-showcase">
     {featuredProjects.map((project, index) => (
-      <a href={`/work/${project.slug}`} class="project-feature" style={`--delay: ${index * 0.1}s`}>
-        <figure class="project-feature__media">
+      <a href={`/work/${project.slug}`} class:list={["project-feature", { "project-feature--text": !(project.hero || project.cover) }]} style={`--delay: ${index * 0.1}s`}>
+        {(project.hero || project.cover) && <figure class="project-feature__media">
           <img 
             src={project.hero || project.cover} 
             alt={project.title}
             loading={index === 0 ? 'eager' : 'lazy'}
             decoding="async"
           />
-        </figure>
+        </figure>}
         <div class="project-feature__content">
           <span class="project-meta">{project.category} · {project.year}</span>
           {project.status && <p class="project-status">{project.status}</p>}
@@ -275,6 +275,8 @@ const featuredProjects = ['truce', 'wildfire-prediction', 'uav-teleoperation', '
 </BaseLayout>
 
 <style>
+  .project-feature--text { display: block; }
+  .project-feature--text .project-feature__content { width: 100%; max-width: 850px; }
   /* Hero Section Enhancements */
   .hero-greeting {
     display: block;

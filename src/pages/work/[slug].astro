@@ -45,14 +45,14 @@ const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
   </section>
 
   <!-- Hero Image -->
-  <section class="project-hero">
+  {project.hero && <section class="project-hero">
     <ImageFrame
       src={project.hero}
       alt={project.heroCaption || `${project.title} hero image`}
       grain={true}
     />
     {project.heroCaption && <p class="hero-caption">{project.heroCaption}</p>}
-  </section>
+  </section>}
 
   <!-- Project Content -->
   <section class="grid-columns project-content">
@@ -180,9 +180,9 @@ const relatedProjects = projects.filter(p => p.slug !== slug).slice(0, 2);
       <div class="related-grid">
         {relatedProjects.map((p) => (
           <a href={`/work/${p.slug}`} class="related-card">
-            <div class="related-card__image">
+            {p.cover && <div class="related-card__image">
               <img src={p.cover} alt={p.title} loading="lazy" />
-            </div>
+            </div>}
             <div class="related-card__content">
               <span class="related-meta">{p.category} · {p.year}</span>
               <h3>{p.title}</h3>

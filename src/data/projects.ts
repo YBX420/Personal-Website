@@ -3,9 +3,9 @@ export type Project = {
   title: string;
   category: string;
   year: string;
-  cover: string;
+  cover?: string;
   excerpt: string;
-  hero: string;
+  hero?: string;
   heroCaption?: string;
   status?: string;
   organization?: string;
@@ -59,9 +59,6 @@ export const projects: Project[] = [
   "status": "Research in progress",
   "organization": "Texas A&M University",
   "role": "Research Assistant · Advisor: Yiwei Lyu · July 2026–present",
-  "cover": "/images/research/wildfire-prediction.svg",
-  "hero": "/images/research/wildfire-prediction.svg",
-  "heroCaption": "Concept diagram illustrating the project approach.",
   "excerpt": "Learned spread-rate corrections and differentiable anisotropic Eikonal propagation for fireline and arrival-time forecasting.",
   "overview": "This research combines physical models of wildfire spread with learned corrections. The goal is to forecast fireline geometry and arrival time while examining how physical constraints can support useful predictions under changing conditions.",
   "approach": "I develop fireline forecasts using differentiable anisotropic Eikonal propagation, and build FireBench and WRF-SFIRE simulation and evaluation pipelines. Comparisons consider physical and neural baselines, with fireline geometry and arrival-time errors as evaluation targets.",
@@ -83,9 +80,6 @@ export const projects: Project[] = [
   "status": "Research in progress",
   "organization": "Penn State University · Aerial Robots & Interaction (ARI) Lab",
   "role": "Research Assistant · Advisor: Junyi Geng · July 2026–present",
-  "cover": "/images/research/uav-teleoperation.svg",
-  "hero": "/images/research/uav-teleoperation.svg",
-  "heroCaption": "Concept diagram illustrating the project approach.",
   "excerpt": "Operator viewpoints, camera configuration, robotic-arm control and simulation for teleoperation experiments.",
   "overview": "At the ARI Lab, I work on UAV teleoperation and robotic manipulation, focusing on the views and control functionality used by an operator during experiments.",
   "approach": "I configure operator viewpoints and camera views for UAV teleoperation, and develop robotic-arm control functionality and software simulations to support teleoperation experiments.",
@@ -123,30 +117,7 @@ export const projects: Project[] = [
   ],
   "gallery": []
 },
-{
-  "slug": "synthetic-data",
-  "title": "Multi-View Synthetic Data and Pose Annotation",
-  "category": "Computer Vision",
-  "year": "2025",
-  "status": "Project completed",
-  "organization": "Independent project",
-  "role": "Blender synthetic-data toolchain · July–August 2025",
-  "cover": "/images/research/synthetic-data.svg",
-  "hero": "/images/research/synthetic-data.svg",
-  "heroCaption": "Concept diagram illustrating the project approach.",
-  "excerpt": "A Blender Python pipeline for RGB, depth, segmentation and pose annotations with randomized cameras and scenes.",
-  "overview": "I built a synthetic-data toolchain to support object retrieval and pose estimation with aligned image, geometry and annotation outputs.",
-  "approach": "The pipeline combines camera trajectories, domain randomization and viewpoint perturbations in Blender. Pyrender-based simulation, PLY reconstruction and automatic oriented bounding boxes support geometry processing and export.",
-  "deliverables": "A multi-modal generation and annotation pipeline producing RGB, depth, segmentation and pose data, with reconstruction and bounding-box utilities for downstream perception experiments.",
-  "tools": [
-    "Blender Python",
-    "Pyrender",
-    "RGB-D",
-    "Domain randomization",
-    "Pose annotation"
-  ],
-  "gallery": []
-},
+
 {
   "slug": "robot-arm-grasping",
   "title": "Vision-Guided Six-DoF Robotic Grasping",

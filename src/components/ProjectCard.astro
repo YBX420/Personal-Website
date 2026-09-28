@@ -2,7 +2,7 @@
 interface Props {
   title: string;
   category: string;
-  image: string;
+  image?: string;
   href: string;
   year?: string;
   excerpt?: string;
@@ -12,8 +12,8 @@ interface Props {
 const { title, category, image, href, year, excerpt, status } = Astro.props as Props;
 ---
 
-<a class="project-card" href={href}>
-  <div class="project-card__image">
+<a class:list={["project-card", { "project-card--text": !image }]} href={href}>
+  {image && <div class="project-card__image">
     <img src={image} alt={title} loading="lazy" decoding="async" />
     <div class="project-card__overlay">
       <span class="view-label">
@@ -24,7 +24,7 @@ const { title, category, image, href, year, excerpt, status } = Astro.props as P
         </svg>
       </span>
     </div>
-  </div>
+  </div>}
   <div class="project-card__meta">
     <span class="project-card__category">
       {category}
@@ -37,6 +37,7 @@ const { title, category, image, href, year, excerpt, status } = Astro.props as P
 </a>
 
 <style>
+  .project-card--text { padding: var(--space-6); border: 1px solid var(--color-border-light); background: var(--color-surface); }
   .project-card {
     display: flex;
     flex-direction: column;
